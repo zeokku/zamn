@@ -1,6 +1,6 @@
 # Vite and Vue
 
-`@vitejs/plugin-vue` compiles `<template lang="...">` with a preprocessor it asks you for by name. Give it zamn:
+`@vitejs/plugin-vue` compiles `<template lang="...">` with a preprocessor it asks you for by name. Give it Zamn:
 
 ```sh
 bun add -d zamn

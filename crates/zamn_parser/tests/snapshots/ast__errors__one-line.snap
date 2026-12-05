@@ -3,7 +3,7 @@ source: crates/zamn_parser/tests/ast.rs
 expression: report
 ---
 1:5 error[UNSUPPORTED_SYNTAX] `if` (control flow) is not supported "if x"
-  hint: zamn has no control flow; use your framework's directives, e.g. `div(v-if="cond")`
+  hint: Zamn has no control flow; use your framework's directives, e.g. `div(v-if="cond")`
 2:3 error[UNEXPECTED_TEXT] unexpected text "#" "#"
 3:3 error[INVALID_CLASS_NAME] Class names must contain at least one letter or underscore. ".5"
 4:5 error[UNSUPPORTED_SYNTAX] `#[...]` is not supported "#["

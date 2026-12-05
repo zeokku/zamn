@@ -21,5 +21,5 @@ await $`${cli} --install-extension zamn-vscode-${latest}.vsix --force`.cwd(root)
 
 // The CLI cannot reload a running window, and open windows keep the old grammars until reloaded.
 console.log(
-  `\nInstalled ${latest} with ${cli}. To load it, open the Extensions view in the side bar and click the reload button on zamn, or run "Developer: Reload Window".`,
+  `\nInstalled ${latest} with ${cli}. To load it, open the Extensions view in the side bar and click the reload button on Zamn, or run "Developer: Reload Window".`,
 );

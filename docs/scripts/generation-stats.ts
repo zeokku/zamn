@@ -77,17 +77,17 @@ const arm = (label: string, lang: Lang, skill: Skill | null, more: Partial<ArmSp
 });
 export const arms = {
   html: arm("HTML", "html", null),
-  zamn: arm("zamn, with the skill", "zamn", "readable"),
-  zamnTerse: arm("zamn, skill asking for the tersest form", "zamn", "terse"),
-  zamnChecklist: arm("zamn, skill with a checklist", "zamn", "checklist"),
-  zamnCli: arm("zamn, with the skill and the compiler", "zamn", "readable", { cli: true }),
+  zamn: arm("Zamn, with the skill", "zamn", "readable"),
+  zamnTerse: arm("Zamn, skill asking for the tersest form", "zamn", "terse"),
+  zamnChecklist: arm("Zamn, skill with a checklist", "zamn", "checklist"),
+  zamnCli: arm("Zamn, with the skill and the compiler", "zamn", "readable", { cli: true }),
   htmlChat: arm("HTML, one chat", "html", null, { chat: true }),
-  zamnChat: arm("zamn, with the skill, one chat", "zamn", "readable", { chat: true }),
+  zamnChat: arm("Zamn, with the skill, one chat", "zamn", "readable", { chat: true }),
   htmlEdit: arm("HTML", "html", null, { edit: true }),
-  zamnEditSkill: arm("zamn, with the skill", "zamn", "readable", { edit: true }),
-  zamnEdit: arm("zamn, with the skill and the compiler", "zamn", "readable", { edit: true, cli: true }),
+  zamnEditSkill: arm("Zamn, with the skill", "zamn", "readable", { edit: true }),
+  zamnEdit: arm("Zamn, with the skill and the compiler", "zamn", "readable", { edit: true, cli: true }),
   htmlEditChat: arm("HTML, one chat", "html", null, { edit: true, chat: true }),
-  zamnEditChat: arm("zamn, with the skill and the compiler, one chat", "zamn", "readable", { edit: true, cli: true, chat: true }),
+  zamnEditChat: arm("Zamn, with the skill and the compiler, one chat", "zamn", "readable", { edit: true, cli: true, chat: true }),
 } satisfies Record<string, ArmSpec>;
 export type Arm = keyof typeof arms;
 const spec = (a: Arm): ArmSpec => arms[a];
@@ -218,7 +218,7 @@ async function skillText(kind: Skill) {
     if (at < 0) throw new Error("SKILL.md: ## Workflow not found");
     return skill.slice(0, at) + CHECKLIST + skill.slice(at);
   }
-  const start = skill.indexOf("1. Write readable zamn");
+  const start = skill.indexOf("1. Write readable Zamn");
   const end = skill.indexOf("\n2. ", start) + 1;
   if (start < 0 || end < 1) throw new Error("SKILL.md: workflow step 1 not found");
   return skill.slice(0, start) + TERSE_STEP + skill.slice(end);

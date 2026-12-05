@@ -9,7 +9,7 @@ Usage: zamn [options] [file]
        zamn --validate [file...]
        zamn --hook
 
-Compiles a zamn template to HTML on stdout. Without a file, or with `-`, the
+Compiles a Zamn template to HTML on stdout. Without a file, or with `-`, the
 template is read from stdin. For a `.vue` file, its `<template lang=\"zamn\">`
 is compiled. Errors and warnings are printed to stderr; only errors stop the
 HTML from being written and make the exit status 1.
@@ -94,7 +94,7 @@ fn main() -> ExitCode {
 
     let file = &files[0];
     if (tokens || ast) && is_vue(file) {
-        return usage("--tokens and --ast take a zamn template, not a .vue file");
+        return usage("--tokens and --ast take a Zamn template, not a .vue file");
     }
     if tokens || ast {
         let (name, source) = match read(file) {

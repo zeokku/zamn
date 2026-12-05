@@ -423,7 +423,7 @@ impl<'a> Parser<'a> {
                 span,
             )
             .with_hint(
-                "zamn has no JavaScript; quote the value, or write a binding such as `:href` for your framework",
+                "Zamn has no JavaScript; quote the value, or write a binding such as `:href` for your framework",
             ),
         );
     }

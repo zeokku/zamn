@@ -56,7 +56,7 @@ function convertSfc(source: string, ctx: Context): string | null {
   const lang = found.lang?.value?.content ?? "html";
   const at = found.element.loc.start;
   if (lang === "zamn") {
-    ctx.error("ALREADY_ZAMN", "The template is zamn already.", { line: at.line, column: at.column });
+    ctx.error("ALREADY_ZAMN", "The template is Zamn already.", { line: at.line, column: at.column });
     return null;
   }
   if (lang !== "html" && lang !== "pug") {

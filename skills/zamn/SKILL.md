@@ -1,12 +1,12 @@
 ---
 name: zamn
-description: 'Write and edit zamn templates (.zamn files and Vue `<template lang="zamn">`), which compile to HTML: `.class` and `#id` shorthands, `{ }` blocks instead of closing tags. Use whenever a task creates or changes zamn markup, or converts HTML to zamn.'
+description: 'Write and edit Zamn templates (.zamn files and Vue `<template lang="zamn">`), which compile to HTML: `.class` and `#id` shorthands, `{ }` blocks instead of closing tags. Use whenever a task creates or changes Zamn markup, or converts HTML to Zamn.'
 license: MIT
 ---
 
-# zamn
+# Zamn
 
-zamn compiles to HTML. A template is static markup.
+Zamn compiles to HTML. A template is static markup.
 
 ## Syntax
 
@@ -31,7 +31,7 @@ zamn compiles to HTML. A template is static markup.
 
 ## Workflow
 
-1. Write readable zamn, laid out the way a person would: children in indented `{ }` blocks, one child per line, attributes on the tag's line.
+1. Write readable Zamn, laid out the way a person would: children in indented `{ }` blocks, one child per line, attributes on the tag's line.
 
    ```zamn
    ul.nav {

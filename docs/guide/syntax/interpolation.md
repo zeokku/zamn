@@ -1,6 +1,6 @@
 # Interpolation
 
-zamn doesn't evaluate anything, but it writes interpolation for the framework that will. `= expr` becomes `{{ expr }}`:
+Zamn doesn't evaluate anything, but it writes interpolation for the framework that will. `= expr` becomes `{{ expr }}`:
 
 ```zamn
 h1= title
@@ -16,7 +16,7 @@ p {
 <p>{{ greeting }} {{ name }}</p>
 ```
 
-The expression runs to the end of the line, or to the `}` that closes the block it is in, and is copied as it is, without escaping. Braces and quoted strings in it are counted, so `p { span= { a: 1 }.a }` works. zamn never parses it otherwise, so any expression your framework accepts works: `p= items.length > 0 ? "some" : "none"`.
+The expression runs to the end of the line, or to the `}` that closes the block it is in, and is copied as it is, without escaping. Braces and quoted strings in it are counted, so `p { span= { a: 1 }.a }` works. Zamn never parses it otherwise, so any expression your framework accepts works: `p= items.length > 0 ? "some" : "none"`.
 
 `=` with nothing after it is an error (`MISSING_EXPRESSION`).
 

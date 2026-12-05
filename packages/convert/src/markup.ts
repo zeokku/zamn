@@ -198,7 +198,7 @@ export class Markup {
     switch (node.type) {
       case "comment":
         if (node.text.includes("\n") && node.text.includes("*/")) {
-          const message = "A comment over several lines that holds `*/` can't be written in zamn.";
+          const message = "A comment over several lines that holds `*/` can't be written in Zamn.";
           return [this.ctx.todo("UNSUPPORTED_COMMENT", message, node.pos, firstLine(node.text))];
         }
         return [{ type: "comment", buffered: true, text: node.text }];
@@ -217,7 +217,7 @@ export class Markup {
     if (!isTagName(node.name)) {
       const todo = this.ctx.todo(
         "INVALID_TAG_NAME",
-        `zamn can't write the tag name \`${node.name}\`; its content is kept.`,
+        `Zamn can't write the tag name \`${node.name}\`; its content is kept.`,
         node.pos,
         firstLine(node.source),
       );
@@ -246,7 +246,7 @@ export class Markup {
     if (src) {
       if (content.trim()) {
         pending.push(
-          this.ctx.todo("UNSUPPORTED_RAW", "A script with `src` takes no content in zamn; its content is left out.", node.pos, firstLine(node.source)),
+          this.ctx.todo("UNSUPPORTED_RAW", "A script with `src` takes no content in Zamn; its content is left out.", node.pos, firstLine(node.source)),
         );
       }
       return { kind: "none" };
@@ -254,7 +254,7 @@ export class Markup {
     const lines = content.split("\n");
     if (lines.some((l) => l.trim() === close)) {
       pending.push(
-        this.ctx.todo("RAW_CLOSE_IN_CONTENT", `A line \`${close}\` in the content would end it in zamn; the content is left out.`, node.pos, firstLine(node.source)),
+        this.ctx.todo("RAW_CLOSE_IN_CONTENT", `A line \`${close}\` in the content would end it in Zamn; the content is left out.`, node.pos, firstLine(node.source)),
       );
       return { kind: "raw", lines: [] };
     }
@@ -289,7 +289,7 @@ export class Markup {
         add(preElement(child));
       } else {
         const excerpt = child.type === "element" ? firstLine(child.source) : child.type;
-        pending.push(this.ctx.todo("UNSUPPORTED_IN_PRE", "zamn can't write this inside preformatted text; it is left out.", child.pos, excerpt));
+        pending.push(this.ctx.todo("UNSUPPORTED_IN_PRE", "Zamn can't write this inside preformatted text; it is left out.", child.pos, excerpt));
       }
     });
     return lines;

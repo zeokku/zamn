@@ -6,10 +6,10 @@ import { resolve } from "node:path";
 
 const root = resolve(import.meta.dir, "../..");
 
-/** The text from "zamn compiles to HTML." up to the next heading after "Syntax". */
+/** The text from "Zamn compiles to HTML." up to the next heading after "Syntax". */
 async function rules(path: string) {
   const text = (await Bun.file(resolve(root, path)).text()).replace(/\r\n/g, "\n");
-  const start = text.indexOf("zamn compiles to HTML.");
+  const start = text.indexOf("Zamn compiles to HTML.");
   const syntax = text.indexOf("## Syntax");
   const end = text.indexOf("\n## ", syntax + 1);
   expect(start).toBeGreaterThanOrEqual(0);

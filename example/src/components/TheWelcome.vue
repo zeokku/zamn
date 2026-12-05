@@ -16,7 +16,7 @@ welcome-item {
 
   |{
     Vue’s #{a(href="https://vuejs.org/" target="_blank" rel="noopener") official documentation}
-    provides you with all information you need to get started. The templates are written in zamn:
+    provides you with all information you need to get started. The templates are written in Zamn:
     #{a.zamn(href="https://zeokku.github.io/zamn/" target="_blank" rel="noopener") its documentation} covers the syntax and the tooling.
   }
 }
@@ -30,10 +30,10 @@ welcome-item {
     #{a(href="https://vite.dev/guide/features.html" target="_blank" rel="noopener") Vite}. The recommended IDE setup is
     #{a(href="https://code.visualstudio.com/" target="_blank" rel="noopener") VSCode} +
     #{a(href="https://github.com/vuejs/language-tools" target="_blank" rel="noopener") Vue - Official} +
-    #{a.zamn(href="https://zeokku.github.io/zamn/ecosystem/vscode" target="_blank" rel="noopener") zamn for VS Code}.
+    #{a.zamn(href="https://zeokku.github.io/zamn/ecosystem/vscode" target="_blank" rel="noopener") Zamn for VS Code}.
     #{a.zamn(href="https://zeokku.github.io/zamn/ecosystem/prettier" target="_blank" rel="noopener") Prettier} and
-    #{a.zamn(href="https://zeokku.github.io/zamn/ecosystem/eslint" target="_blank" rel="noopener") ESLint} format and lint the zamn
-    templates through their zamn plugins. If you need to test your components and web pages, check
+    #{a.zamn(href="https://zeokku.github.io/zamn/ecosystem/eslint" target="_blank" rel="noopener") ESLint} format and lint the Zamn
+    templates through their Zamn plugins. If you need to test your components and web pages, check
     out #{a(href="https://vitest.dev/" target="_blank" rel="noopener") Vitest} and
     #{a(href="https://www.cypress.io/" target="_blank" rel="noopener") Cypress} /
     #{a(href="https://playwright.dev/" target="_blank" rel="noopener") Playwright}.

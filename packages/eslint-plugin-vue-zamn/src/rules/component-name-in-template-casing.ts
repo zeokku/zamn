@@ -19,7 +19,7 @@ const rule: Rule.RuleModule = {
     ...base.meta,
     docs: {
       description:
-        "enforce specific casing for the component naming style in template, zamn templates included",
+        "enforce specific casing for the component naming style in template, Zamn templates included",
     },
   },
   create(context) {

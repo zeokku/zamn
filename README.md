@@ -1,10 +1,10 @@
-![zamn: HTML without the angle brackets](assets/readme-header.jpg)
+![Zamn: HTML without the angle brackets](assets/readme-header.jpg)
 
-# zamn
+# Zamn
 
 A modern and fast way to write HTML: `.class` and `#id` shorthands, `{ }` blocks instead of closing tags. Easy to read, quick to write, and with AI coding agent support for code generation.
 
-A template is markup only: all logic, such as loops, conditionals and composition, is left to your framework. Each template is one file that compiles to one HTML string, with a source map. The syntax for tags, classes and attributes was inspired by [pug](https://pugjs.org)'s.
+A template is markup only: all logic, such as loops, conditionals and composition, is left to your framework. Each template is one file that compiles to one HTML string, with a source map. The syntax for tags, classes and attributes was inspired by [Pug](https://pugjs.org)'s.
 
 ```
 div {
@@ -23,7 +23,7 @@ div {
 
 **Blocks.** Children go only in `{ }`. A `{` straight after the tag head (tag, classes, ids, attributes) opens a block, which closes at its matching `}`, on the same line or a later one. A statement ends at the end of its line, at a `}` that closes its block, or at the `}` that ends its own block, after which another may follow: `ul { li { a(href="/") Home } li { b y } }`. `}}` closes two blocks. `tag: child` puts one child on the same line: `li: a(href="/") Home`.
 
-**Indentation means nothing.** Indent for people (Prettier does it for you). A line indented as if it were a child, without braces, is a sibling, and zamn warns about it (`MISLEADING_INDENTATION`):
+**Indentation means nothing.** Indent for people (Prettier does it for you). A line indented as if it were a child, without braces, is a sibling, and Zamn warns about it (`MISLEADING_INDENTATION`):
 
 ```
 p Some text
@@ -107,21 +107,21 @@ Class shorthands take Tailwind-style names: `md:flex`, `w-1/2`, `px-2.5`, `[&>*]
 | `crates/zamn_lexer` | [zamn_lexer](https://crates.io/crates/zamn_lexer) | source to tokens, spans, diagnostics |
 | `crates/zamn_parser` | [zamn_parser](https://crates.io/crates/zamn_parser) | tokens to AST |
 | `crates/zamn_codegen` | [zamn_codegen](https://crates.io/crates/zamn_codegen) | AST to HTML and source map v3 |
-| `crates/zamn` | [zamn](https://crates.io/crates/zamn) | `compile()`, the `zamn` CLI |
+| `crates/zamn` | [Zamn](https://crates.io/crates/zamn) | `compile()`, the `zamn` CLI |
 | `crates/zamn_wasm` | | WebAssembly bindings |
-| `packages/zamn` | [zamn](https://www.npmjs.com/package/zamn) | npm package: sync `lex`, `parse`, `compile`, `validate`, `compileForTooling` |
+| `packages/zamn` | [Zamn](https://www.npmjs.com/package/zamn) | npm package: sync `lex`, `parse`, `compile`, `validate`, `compileForTooling` |
 | `packages/prettier-plugin-zamn` | [prettier-plugin-zamn](https://www.npmjs.com/package/prettier-plugin-zamn) | Prettier plugin: formats `.zamn` files |
 | `packages/vue-language-plugin-zamn` | [vue-language-plugin-zamn](https://www.npmjs.com/package/vue-language-plugin-zamn) | Vue language tools (Volar) plugin: type checking and editor support for `<template lang="zamn">` |
 | `packages/vue-eslint-parser-template-tokenizer-zamn` | [vue-eslint-parser-template-tokenizer-zamn](https://www.npmjs.com/package/vue-eslint-parser-template-tokenizer-zamn) | ESLint: lets vue-eslint-parser read `<template lang="zamn">` |
-| `packages/eslint-plugin-vue-zamn` | [eslint-plugin-vue-zamn](https://www.npmjs.com/package/eslint-plugin-vue-zamn) | ESLint plugin: a config that sets up the tokenizer and eslint-plugin-vue for zamn, and rules of its own |
+| `packages/eslint-plugin-vue-zamn` | [eslint-plugin-vue-zamn](https://www.npmjs.com/package/eslint-plugin-vue-zamn) | ESLint plugin: a config that sets up the tokenizer and eslint-plugin-vue for Zamn, and rules of its own |
 | `packages/vscode-zamn` | [zamn-vscode](https://marketplace.visualstudio.com/items?itemName=zeokku.zamn-vscode) | VS Code extension: syntax highlighting and folding for `.zamn` files and `<template lang="zamn">` |
-| `packages/convert` | [@zamn/convert](https://www.npmjs.com/package/@zamn/convert) | pug, HTML and Vue templates to zamn, and the `zamn-convert` CLI; its tests hold pug's own test cases |
-| `packages/create-vue` | [@zamn/create-vue](https://www.npmjs.com/package/@zamn/create-vue) | `npm create @zamn/vue`: a new Vite + Vue project in zamn, with ESLint and Prettier if you pick them |
-| `example` | | Vue's starter app in zamn, with Vite, vue-tsc, ESLint and Prettier set up |
+| `packages/convert` | [@zamn/convert](https://www.npmjs.com/package/@zamn/convert) | Pug, HTML and Vue templates to Zamn, and the `zamn-convert` CLI; its tests hold Pug's own test cases |
+| `packages/create-vue` | [@zamn/create-vue](https://www.npmjs.com/package/@zamn/create-vue) | `npm create @zamn/vue`: a new Vite + Vue project in Zamn, with ESLint and Prettier if you pick them |
+| `example` | | Vue's starter app in Zamn, with Vite, vue-tsc, ESLint and Prettier set up |
 | `docs` | | the documentation site (VitePress), with the playground, the blog and the token measurements |
-| `agents` | | rules to paste into an agent's context so it writes valid zamn |
-| `skills` | | a Claude Code skill for writing zamn |
-| `benchmark` | | `bun run bench`: the Vue language plugin against pug's, with the results |
+| `agents` | | rules to paste into an agent's context so it writes valid Zamn |
+| `skills` | | a Claude Code skill for writing Zamn |
+| `benchmark` | | `bun run bench`: the Vue language plugin against Pug's, with the results |
 | `scripts` | | `release.ts`: what a release publishes, and the check that every package shares one major.minor |
 | `assets` | | the logo, and `logo.ts`, which writes its sizes (gitignored) for the docs and the VS Code extension |
 | `tests/fixtures` | | shared fixtures |

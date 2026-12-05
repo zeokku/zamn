@@ -18,7 +18,7 @@ import {
 
 const USAGE = `Usage: create-vue [dir] [--eslint] [--prettier] [--force] [--install | --no-install]
 
-Creates a Vite + Vue project with its templates in zamn, in dir.
+Creates a Vite + Vue project with its templates in Zamn, in dir.
 
   --eslint      add ESLint with eslint-plugin-vue-zamn
   --prettier    add Prettier with prettier-plugin-zamn
@@ -129,7 +129,7 @@ async function main(): Promise<number> {
     return 2;
   }
 
-  p.intro("zamn + Vue");
+  p.intro("Zamn + Vue");
   const dirName = await directory(positionals[0]);
   const dir = resolve(dirName);
   if (!(await makeRoom(dir, values.force))) return 1;

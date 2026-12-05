@@ -58,7 +58,7 @@ Trust can only be set on a package that exists. `zamn` does (0.0.0, from 2023); 
    ```sh
    npm trust github zamn --file npm-publish.yml --repo zeokku/zamn --allow-stage-publish
    ```
-   Or on npmjs.com: zamn → Settings → Trusted publishing → GitHub Actions, owner `zeokku`, repository `zamn`, workflow `npm-publish.yml`, no environment, `npm stage publish` allowed and `npm publish` not.
+   Or on npmjs.com: Zamn → Settings → Trusted publishing → GitHub Actions, owner `zeokku`, repository `zamn`, workflow `npm-publish.yml`, no environment, `npm stage publish` allowed and `npm publish` not.
 2. A token for the first release: npmjs.com → Access Tokens → Generate New Token → Granular, **without** "Bypass two-factor authentication", Packages and scopes: Read and write, All packages, expiring in 7 days. A token without bypass can only stage, so nothing is published without your approval. Add it to the repository as the secret `NPM_TOKEN`.
 3. Make the first release and approve the five staged versions.
 4. Trust for the other four:

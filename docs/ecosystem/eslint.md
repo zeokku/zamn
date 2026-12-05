@@ -1,6 +1,6 @@
 # ESLint
 
-`eslint-plugin-vue-zamn` lets [eslint-plugin-vue](https://eslint.vuejs.org) lint zamn templates. It has a config that teaches ESLint to read `<template lang="zamn">` and turns off the rules that can't apply there, and four rules of its own.
+`eslint-plugin-vue-zamn` lets [eslint-plugin-vue](https://eslint.vuejs.org) lint Zamn templates. It has a config that teaches ESLint to read `<template lang="zamn">` and turns off the rules that can't apply there, and four rules of its own.
 
 ```sh
 bun add -d eslint-plugin-vue-zamn
@@ -56,12 +56,12 @@ For `*.vue` files, it:
 | Rule | Why |
 |---|---|
 | `vue/component-name-in-template-casing` | its fix writes `<Name` and `</Name`; use `vue-zamn/component-name-in-template-casing` |
-| `vue/html-self-closing` | asks for `/>`, and zamn has no self-closing form |
+| `vue/html-self-closing` | asks for `/>`, and Zamn has no self-closing form |
 | `vue/html-indent` | indents as in HTML; the layout is [Prettier](./prettier)'s, and `vue-zamn/no-misleading-indentation` catches the indentation that matters |
-| `vue/multiline-html-element-content-newline`, `vue/singleline-html-element-content-newline`, `vue/padding-line-between-tags` | their fixes break lines, and a line break ends a statement in zamn |
+| `vue/multiline-html-element-content-newline`, `vue/singleline-html-element-content-newline`, `vue/padding-line-between-tags` | their fixes break lines, and a line break ends a statement in Zamn |
 | `vue/html-quotes` | a bare value (`n=1`) is not a string to put in quotes; quotes are Prettier's job (`singleQuote`) |
 | `vue/max-attributes-per-line`, `vue/first-attribute-linebreak` | decided by Prettier |
-| `vue/html-end-tags`, `vue/html-closing-bracket-newline`, `vue/html-closing-bracket-spacing` | about `>`, `/>` and end tags, which zamn doesn't have |
+| `vue/html-end-tags`, `vue/html-closing-bracket-newline`, `vue/html-closing-bracket-spacing` | about `>`, `/>` and end tags, which Zamn doesn't have |
 
 Every other rule of eslint-plugin-vue works as it does on an HTML template, fixes included: `v-for` without `:key`, unused variables, `v-if` with `v-for` and the rest.
 
@@ -75,22 +75,22 @@ ESLint can't tell templates apart by language, so these rules are off for every 
 
 ### `vue-zamn/no-parsing-error`
 
-Reports zamn's syntax errors, each over the source it is about, with its hint:
+Reports Zamn's syntax errors, each over the source it is about, with its hint:
 
 ```text
 div {
   a(href=base + "/docs") Docs
          ^^^^^^^^^^^^^^ JavaScript expressions are not supported in attribute
-                        values: zamn has no JavaScript; quote the value, or
+                        values: Zamn has no JavaScript; quote the value, or
                         write a binding such as `:href` for your framework.
 }
 ```
 
-It has no options, and says nothing about HTML templates. Keep `vue/no-parsing-error` on as well: that rule reports syntax errors in expressions (`:title="1 +"`), zamn templates included, and leaves zamn's own errors to this one.
+It has no options, and says nothing about HTML templates. Keep `vue/no-parsing-error` on as well: that rule reports syntax errors in expressions (`:title="1 +"`), Zamn templates included, and leaves Zamn's own errors to this one.
 
 ### `vue-zamn/no-misleading-indentation`
 
-Reports a line indented as if it were a child, without braces. Indentation means nothing in zamn, so such a line is a sibling, and zamn warns about it ([`MISLEADING_INDENTATION`](../guide/syntax/brace-blocks#indentation)):
+Reports a line indented as if it were a child, without braces. Indentation means nothing in Zamn, so such a line is a sibling, and Zamn warns about it ([`MISLEADING_INDENTATION`](../guide/syntax/brace-blocks#indentation)):
 
 ```zamn warning=MISLEADING_INDENTATION
 p Some text
@@ -101,7 +101,7 @@ p Some text
 p Some text
   b bold
   ^^^^^^ This line is indented as if it were nested, but indentation means
-         nothing in zamn: wrap the children in `{ }` on the line above, or
+         nothing in Zamn: wrap the children in `{ }` on the line above, or
          remove the indentation.
 ```
 
@@ -124,7 +124,7 @@ Bindings (`:class`), values a shorthand cannot hold (`id="a b"`, `class="a&b"`) 
 
 ### `vue-zamn/component-name-in-template-casing`
 
-[`vue/component-name-in-template-casing`](https://eslint.vuejs.org/rules/component-name-in-template-casing.html) with a fix that works in zamn. It takes the same options and is Vue's rule itself: which names are components, which are checked and what the right name is are all decided there. In a zamn template only the fix differs, renaming the tag and nothing else:
+[`vue/component-name-in-template-casing`](https://eslint.vuejs.org/rules/component-name-in-template-casing.html) with a fix that works in Zamn. It takes the same options and is Vue's rule itself: which names are components, which are checked and what the right name is are all decided there. In a Zamn template only the fix differs, renaming the tag and nothing else:
 
 ```text
 MyCard.big(title="a")   →   my-card.big(title="a")
@@ -146,9 +146,9 @@ section(v-html="post.intro")
 
 ## What rules see
 
-The same template AST an HTML template gives, positioned on the zamn source:
+The same template AST an HTML template gives, positioned on the Zamn source:
 
-| zamn | AST |
+| Zamn | AST |
 |---|---|
 | `tag`, `.class`, `#id`, `(...)` | the start tag of a `VElement` |
 | `name="value"` in `(...)` | `VAttribute`, or a directive with its expression parsed |
@@ -209,4 +209,4 @@ export default [
 
 The tokenizer can also be given as the class itself (its default export), but a class can't be serialized, which `eslint --cache` needs. The bare package name works only where vue-eslint-parser can resolve it from its own location, which is not the case with pnpm or Bun's isolated installs.
 
-zamn's diagnostics are in the template's `errors`, each with a `code` that starts with `zamn/` (`zamn/JS_EXPRESSION`), its `severity` (`"error"` or `"warning"`), its `hint`, and its `range` and `loc`. `vue/no-parsing-error` skips them, as it skips every code it doesn't know.
+Zamn's diagnostics are in the template's `errors`, each with a `code` that starts with `zamn/` (`zamn/JS_EXPRESSION`), its `severity` (`"error"` or `"warning"`), its `hint`, and its `range` and `loc`. `vue/no-parsing-error` skips them, as it skips every code it doesn't know.

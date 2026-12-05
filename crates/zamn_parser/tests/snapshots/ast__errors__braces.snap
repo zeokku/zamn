@@ -8,7 +8,7 @@ expression: report
   hint: write `\{` for a literal brace
 6:3 error[UNCLOSED_INTERPOLATION] This `{{` is not closed "{{"
   hint: close it with `}}` on the same line
-9:5 warning[MISLEADING_INDENTATION] This line is indented as if it were nested, but indentation means nothing in zamn "span misleading"
+9:5 warning[MISLEADING_INDENTATION] This line is indented as if it were nested, but indentation means nothing in Zamn "span misleading"
   hint: wrap the children in `{ }` on the line above, or remove the indentation
 10:10 error[UNSUPPORTED_SYNTAX] Content on the `script` line is not supported "{"
   hint: write the content on the lines below, and end it with `/script` on its own line

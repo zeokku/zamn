@@ -2,7 +2,7 @@
 
 [Documentation](https://zeokku.github.io/zamn/ecosystem/convert)
 
-Converts pug, HTML and Vue templates to [zamn](../../README.md) that compiles to the same page. What has no zamn form is reported and left in place as a `// TODO` comment.
+Converts Pug, HTML and Vue templates to [Zamn](../../README.md) that compiles to the same page. What has no Zamn form is reported and left in place as a `// TODO` comment.
 
 ```sh
 bunx @zamn/convert page.pug index.html src/components/*.vue
@@ -25,4 +25,4 @@ bun run build   # src/*.ts to dist/, and dist/browser.js
 bun test        # needs the built zamn and prettier-plugin-zamn packages
 ```
 
-`test/fixtures/pug` holds pug's own test cases: each `.pug` is converted, compiled, and compared with pug's `.html`.
+`test/fixtures/pug` holds Pug's own test cases: each `.pug` is converted, compiled, and compared with Pug's `.html`.

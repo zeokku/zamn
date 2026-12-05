@@ -36,10 +36,10 @@ struct Lexer<'a> {
 }
 
 const NO_JS: &str =
-    "zamn has no JavaScript; quote the value, or write a binding such as `:href` for your framework";
+    "Zamn has no JavaScript; quote the value, or write a binding such as `:href` for your framework";
 const NO_CONTROL_FLOW: &str =
-    "zamn has no control flow; use your framework's directives, e.g. `div(v-if=\"cond\")`";
-const NO_FILES: &str = "a zamn template is a single file; compose with components instead";
+    "Zamn has no control flow; use your framework's directives, e.g. `div(v-if=\"cond\")`";
+const NO_FILES: &str = "a Zamn template is a single file; compose with components instead";
 const START_WITH_PIPE: &str = "start text with `|`";
 
 fn is_ws(c: u8) -> bool {
@@ -273,7 +273,7 @@ impl<'a> Lexer<'a> {
                 self.diags.push(
                     Diagnostic::warning(
                         "MISLEADING_INDENTATION",
-                        "This line is indented as if it were nested, but indentation means nothing in zamn",
+                        "This line is indented as if it were nested, but indentation means nothing in Zamn",
                         Span::new(q, self.line_end(q)),
                     )
                     .with_hint("wrap the children in `{ }` on the line above, or remove the indentation"),
@@ -387,7 +387,7 @@ impl<'a> Lexer<'a> {
             b'-' => {
                 self.unsupported(
                     "Unbuffered code (`- ...`)",
-                    "zamn has no JavaScript; move the logic into your component",
+                    "Zamn has no JavaScript; move the logic into your component",
                     s,
                     eol,
                 );
@@ -401,7 +401,7 @@ impl<'a> Lexer<'a> {
                 self.skip_statement();
             }
             b':' => {
-                self.unsupported("A filter", "zamn has no filters", s, eol);
+                self.unsupported("A filter", "Zamn has no filters", s, eol);
                 self.skip_statement();
             }
             b'#' | b'{' if next == b'{' => {
@@ -920,7 +920,7 @@ impl<'a> Lexer<'a> {
                 b'&' if self.src[p..eol].starts_with("&attributes") => {
                     self.unsupported(
                         "`&attributes`",
-                        "zamn has no JavaScript; list the attributes explicitly",
+                        "Zamn has no JavaScript; list the attributes explicitly",
                         p,
                         self.error_end(p),
                     );

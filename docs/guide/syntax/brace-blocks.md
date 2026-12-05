@@ -83,7 +83,7 @@ p {
 
 ## Indentation
 
-Indentation means nothing to zamn: the braces alone decide what holds what. Indent with spaces or tabs, by any amount, or not at all:
+Indentation means nothing to Zamn: the braces alone decide what holds what. Indent with spaces or tabs, by any amount, or not at all:
 
 ```zamn
 section {
@@ -103,7 +103,7 @@ p {
 
 [Prettier](../../ecosystem/prettier) indents every block for you.
 
-Since indentation is not structure, a line indented as if it were a child is a sibling. zamn warns about it (`MISLEADING_INDENTATION`) when a statement is indented deeper than the statement before it in the same block, and that statement left no block open:
+Since indentation is not structure, a line indented as if it were a child is a sibling. Zamn warns about it (`MISLEADING_INDENTATION`) when a statement is indented deeper than the statement before it in the same block, and that statement left no block open:
 
 ```zamn warning=MISLEADING_INDENTATION
 p Some text

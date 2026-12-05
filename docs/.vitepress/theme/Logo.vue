@@ -11,7 +11,7 @@ defineProps<{ size?: "nav" | "hero" }>();
   <picture>
     <source :srcset="avif" type="image/avif" />
     <source :srcset="webp" type="image/webp" />
-    <img :src="png" alt="zamn" :class="size ?? 'nav'" />
+    <img :src="png" alt="Zamn" :class="size ?? 'nav'" />
   </picture>
 </template>
 

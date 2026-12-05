@@ -11,7 +11,7 @@ defineProps<{
     You’ve successfully created a project with
     #{a(href="https://vite.dev/" target="_blank" rel="noopener") Vite} +
     #{a(href="https://vuejs.org/" target="_blank" rel="noopener") Vue 3} +
-    #{a.zamn(href="https://zeokku.github.io/zamn/" target="_blank" rel="noopener") zamn}.
+    #{a.zamn(href="https://zeokku.github.io/zamn/" target="_blank" rel="noopener") Zamn}.
   }
 }
 </template>

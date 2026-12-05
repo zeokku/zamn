@@ -146,7 +146,7 @@ export class Pug {
       case "Block":
         return this.block(node.nodes, mode);
       case "NamedBlock":
-        return [this.todo("UNSUPPORTED_BLOCK", "zamn has no template inheritance.", node), ...this.block(node.nodes, mode)];
+        return [this.todo("UNSUPPORTED_BLOCK", "Zamn has no template inheritance.", node), ...this.block(node.nodes, mode)];
       case "Tag":
       case "InterpolatedTag":
         return this.tag(node, mode, pending);
@@ -165,12 +165,12 @@ export class Pug {
         const val = node.val.trim();
         if (!val || val.toLowerCase() === "html") return [{ type: "doctype", value: "html" }];
         if (DOCTYPE_SHORTCUTS.has(val.toLowerCase())) {
-          return [this.todo("UNSUPPORTED_DOCTYPE", `zamn writes HTML5 only; pug's \`doctype ${val}\` has no equivalent.`, node)];
+          return [this.todo("UNSUPPORTED_DOCTYPE", `Zamn writes HTML5 only; Pug's \`doctype ${val}\` has no equivalent.`, node)];
         }
         return [{ type: "doctype", value: val }];
       }
       case "Conditional": {
-        const out = [this.todo("UNSUPPORTED_CONDITIONAL", "zamn has no conditionals: use your framework's (`v-if`).", node)];
+        const out = [this.todo("UNSUPPORTED_CONDITIONAL", "Zamn has no conditionals: use your framework's (`v-if`).", node)];
         out.push(...this.block(node.consequent.nodes, mode));
         const alt = node.alternate;
         if (alt?.type === "Conditional") out.push(...this.node(alt, mode, pending));
@@ -192,20 +192,20 @@ export class Pug {
     switch (type) {
       case "Case":
       case "When":
-        return ["UNSUPPORTED_CASE", "zamn has no `case`: use your framework's conditionals."];
+        return ["UNSUPPORTED_CASE", "Zamn has no `case`: use your framework's conditionals."];
       case "Each":
       case "EachOf":
       case "While":
-        return ["UNSUPPORTED_EACH", "zamn has no loops: use your framework's (`v-for`)."];
+        return ["UNSUPPORTED_EACH", "Zamn has no loops: use your framework's (`v-for`)."];
       case "Mixin":
       case "MixinBlock":
       case "YieldBlock":
-        return ["UNSUPPORTED_MIXIN", "zamn has no mixins: use components."];
+        return ["UNSUPPORTED_MIXIN", "Zamn has no mixins: use components."];
       case "Filter":
       case "IncludeFilter":
-        return ["UNSUPPORTED_FILTER", "zamn has no filters."];
+        return ["UNSUPPORTED_FILTER", "Zamn has no filters."];
       default:
-        return ["UNSUPPORTED_INCLUDE", "zamn has no includes or template inheritance: use components."];
+        return ["UNSUPPORTED_INCLUDE", "Zamn has no includes or template inheritance: use components."];
     }
   }
 
@@ -217,15 +217,15 @@ export class Pug {
   private code(node: Code): Statement[] {
     if (this.isOutput(node)) return [{ type: "expr", expr: node.val.trim() }];
     const message = node.buffer
-      ? "zamn has no unescaped output: use your framework's (`v-html`)."
-      : "zamn runs no code: compute values in your component.";
+      ? "Zamn has no unescaped output: use your framework's (`v-html`)."
+      : "Zamn runs no code: compute values in your component.";
     return [this.todo("UNSUPPORTED_CODE", message, node)];
   }
 
   private comment(buffered: boolean, text: string, node: Node): Statement {
     const value = text.replace(/[ \t]+$/, "");
     if (value.includes("\n") && value.includes("*/")) {
-      if (buffered) return this.todo("UNSUPPORTED_COMMENT", "A comment over several lines that holds `*/` can't be written in zamn.", node);
+      if (buffered) return this.todo("UNSUPPORTED_COMMENT", "A comment over several lines that holds `*/` can't be written in Zamn.", node);
       return { type: "comment", buffered, text: value.replaceAll("*/", "* /") };
     }
     return { type: "comment", buffered, text: value };
@@ -243,7 +243,7 @@ export class Pug {
       }
     }
     for (const block of tag.attributeBlocks) {
-      pending.push(this.todo("UNSUPPORTED_ATTRIBUTES_BLOCK", "zamn has no `&attributes`: use `v-bind`.", tag, `&attributes(${block.val})`));
+      pending.push(this.todo("UNSUPPORTED_ATTRIBUTES_BLOCK", "Zamn has no `&attributes`: use `v-bind`.", tag, `&attributes(${block.val})`));
     }
     return out;
   }
@@ -251,7 +251,7 @@ export class Pug {
   private attrTodo(attr: PugAttr): Statement {
     return this.todo(
       "UNSUPPORTED_ATTRIBUTE_VALUE",
-      `The value of \`${attr.name}\` is JavaScript, which zamn doesn't run: bind it instead (\`:${attr.name}\`).`,
+      `The value of \`${attr.name}\` is JavaScript, which Zamn doesn't run: bind it instead (\`:${attr.name}\`).`,
       attr,
       `${attr.name}=${attr.val}`,
     );
@@ -262,8 +262,8 @@ export class Pug {
     if (node.type === "InterpolatedTag" || !isTagName(node.name)) {
       const todo =
         node.type === "InterpolatedTag"
-          ? this.todo("UNSUPPORTED_INTERPOLATION", "zamn has no tag names from code: use `component(:is=...)`.", node)
-          : this.todo("INVALID_TAG_NAME", `zamn can't write the tag name \`${node.name}\`; its content is kept.`, node);
+          ? this.todo("UNSUPPORTED_INTERPOLATION", "Zamn has no tag names from code: use `component(:is=...)`.", node)
+          : this.todo("INVALID_TAG_NAME", `Zamn can't write the tag name \`${node.name}\`; its content is kept.`, node);
       return [todo, ...this.block(children, mode)];
     }
     const attrs = this.attrs(node, pending);
@@ -330,7 +330,7 @@ export class Pug {
       } else if (node.type === "Text") {
         line.push(...parseHtml(node.val, (p) => this.lineOffset(node, p)));
       } else if (node.type === "Code") {
-        pending.push(this.todo("UNSUPPORTED_INTERPOLATION", "zamn has no `#{}` interpolation: write a mustache (`{{ }}`) or `= expr`.", node));
+        pending.push(this.todo("UNSUPPORTED_INTERPOLATION", "Zamn has no `#{}` interpolation: write a mustache (`{{ }}`) or `= expr`.", node));
         line.push({ type: "text", text: `${node.mustEscape ? "#" : "!"}{${node.val}}`, pos: this.pos(node) });
       } else if (node.type === "Tag" && this.isInlineTag(nodes, i)) {
         line.push({ type: "zamn", element: this.inlineTag(node, pending), pos: this.pos(node) });
@@ -364,7 +364,7 @@ export class Pug {
       const lines = this.textLines(children, pending);
       return element(node.name, attrs, inlineBody(run(lines.flat()).parts));
     }
-    pending.push(this.todo("UNSUPPORTED_INLINE", "This doesn't fit inside text in zamn; its content is left out.", node));
+    pending.push(this.todo("UNSUPPORTED_INLINE", "This doesn't fit inside text in Zamn; its content is left out.", node));
     return element(node.name, attrs);
   }
 
@@ -406,7 +406,7 @@ export class Pug {
     const children = node.block.nodes;
     if (src) {
       if (children.length) {
-        pending.push(this.todo("UNSUPPORTED_RAW", "A script with `src` takes no content in zamn; its content is left out.", node));
+        pending.push(this.todo("UNSUPPORTED_RAW", "A script with `src` takes no content in Zamn; its content is left out.", node));
       }
       return { kind: "none" };
     }
@@ -414,7 +414,7 @@ export class Pug {
     const close = `/${node.name.toLowerCase()}`;
     const lines = content.split("\n");
     if (lines.some((l) => l.trim() === close)) {
-      pending.push(this.todo("RAW_CLOSE_IN_CONTENT", `A line \`${close}\` in the content would end it in zamn; the content is left out.`, node));
+      pending.push(this.todo("RAW_CLOSE_IN_CONTENT", `A line \`${close}\` in the content would end it in Zamn; the content is left out.`, node));
       return { kind: "raw", lines: [] };
     }
     return { kind: "raw", lines };
@@ -446,7 +446,7 @@ export class Pug {
         return VOID.has(name.toLowerCase()) ? `<${name}${attrs}>` : `<${name}${attrs}>${inner}</${name}>`;
       }
       default: {
-        pending.push(this.todo("UNSUPPORTED_RAW", "pug code inside `script` or `style` can't be written as its content.", node));
+        pending.push(this.todo("UNSUPPORTED_RAW", "Pug code inside `script` or `style` can't be written as its content.", node));
         return "";
       }
     }

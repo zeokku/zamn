@@ -1,6 +1,6 @@
-# Writing zamn
+# Writing Zamn
 
-zamn compiles to HTML. A template is static markup.
+Zamn compiles to HTML. A template is static markup.
 
 ## Syntax
 
@@ -25,7 +25,7 @@ zamn compiles to HTML. A template is static markup.
 
 ## Writing it
 
-Write readable zamn, laid out the way a person would: children in indented `{ }` blocks, one child per line, attributes on the tag's line.
+Write readable Zamn, laid out the way a person would: children in indented `{ }` blocks, one child per line, attributes on the tag's line.
 
 ```zamn
 ul.nav {
@@ -45,7 +45,7 @@ Check with `zamn --validate`, and fix every error (each has a code and a hint), 
 zamn --validate src/pages/home.zamn src/components/TodoList.vue
 ```
 
-To check zamn that is not in a file of its own (an answer, a snippet), pipe it in instead of writing a temporary file:
+To check Zamn that is not in a file of its own (an answer, a snippet), pipe it in instead of writing a temporary file:
 
 ```sh
 zamn --validate <<'EOF'

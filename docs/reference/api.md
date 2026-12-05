@@ -74,7 +74,7 @@ interface SourceMap {
 }
 ```
 
-The map is a standard [source map v3](https://tc39.es/ecma426/). It maps every element, attribute, text and expression in the HTML back to where it was written, so errors in a framework's compiled template point at the zamn source.
+The map is a standard [source map v3](https://tc39.es/ecma426/). It maps every element, attribute, text and expression in the HTML back to where it was written, so errors in a framework's compiled template point at the Zamn source.
 
 `compile` throws only for errors. Warnings come back in `warnings`, and are worth showing to whoever wrote the template.
 

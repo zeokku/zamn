@@ -1,7 +1,7 @@
-# zamn example
+# Zamn example
 
 Vue's starter app (`bun create vue`), with every template written in
-[zamn](../README.md) and the tooling set up around it. The packages come from
+[Zamn](../README.md) and the tooling set up around it. The packages come from
 this repository's workspace. For a new project, `bun create @zamn/vue`
 ([@zamn/create-vue](../packages/create-vue)) generates this app, without
 LintProblems.vue.
@@ -29,7 +29,7 @@ run `bun run type-check`, or add `v-for="n in 2"` to a tag and run
 
 [src/components/LintProblems.vue](src/components/LintProblems.vue) is wrong on
 purpose: every line of its template has a comment saying what ESLint, the Vue
-language tools or zamn should report there. Open it with the Vue - Official and
+language tools or Zamn should report there. Open it with the Vue - Official and
 ESLint extensions installed. The app does not use it; while it exists,
 `bun run lint`, `bun run type-check` and `bun run build` fail (`bunx vite build`
 still works). Delete it to get them passing again.

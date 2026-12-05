@@ -2,9 +2,9 @@
 
 [Documentation](https://zeokku.github.io/zamn/ecosystem/eslint#by-hand)
 
-Lets [vue-eslint-parser](https://github.com/vuejs/vue-eslint-parser) read [zamn](../../README.md) templates, so ESLint and [eslint-plugin-vue](https://eslint.vuejs.org) work in `<template lang="zamn">`.
+Lets [vue-eslint-parser](https://github.com/vuejs/vue-eslint-parser) read [Zamn](../../README.md) templates, so ESLint and [eslint-plugin-vue](https://eslint.vuejs.org) work in `<template lang="zamn">`.
 
-[eslint-plugin-vue-zamn](../eslint-plugin-vue-zamn) sets this up for you, turns off the rules that cannot be used on a zamn template and reports zamn's diagnostics. Use this package directly only if you want to do that yourself:
+[eslint-plugin-vue-zamn](../eslint-plugin-vue-zamn) sets this up for you, turns off the rules that cannot be used on a Zamn template and reports Zamn's diagnostics. Use this package directly only if you want to do that yourself:
 
 ```sh
 bun add -d vue-eslint-parser-template-tokenizer-zamn
@@ -48,9 +48,9 @@ Needs vue-eslint-parser 10.4 or later. The package is ESM; giving it by path or 
 
 ## What rules see
 
-The same template AST an HTML template gives, positioned on the zamn source:
+The same template AST an HTML template gives, positioned on the Zamn source:
 
-| zamn | AST |
+| Zamn | AST |
 |---|---|
 | `tag`, `.class`, `#id`, `(...)` | the start tag of a `VElement` |
 | `name="value"` in `(...)` | `VAttribute`, or a directive with its expression parsed |
@@ -64,7 +64,7 @@ The same template AST an HTML template gives, positioned on the zamn source:
 
 Variables of `<script setup>` used in the template count as used.
 
-zamn's diagnostics are in the `errors` of the template, each with a `code` that starts with `zamn/` (`zamn/JS_EXPRESSION`), its `severity` (`"error"` or `"warning"`), its `hint`, and the `range` and `loc` it covers. `vue/no-parsing-error` skips codes it does not know, so it reports errors in expressions only; `vue-zamn/no-parsing-error` and `vue-zamn/no-misleading-indentation` of eslint-plugin-vue-zamn report zamn's.
+Zamn's diagnostics are in the `errors` of the template, each with a `code` that starts with `zamn/` (`zamn/JS_EXPRESSION`), its `severity` (`"error"` or `"warning"`), its `hint`, and the `range` and `loc` it covers. `vue/no-parsing-error` skips codes it does not know, so it reports errors in expressions only; `vue-zamn/no-parsing-error` and `vue-zamn/no-misleading-indentation` of eslint-plugin-vue-zamn report Zamn's.
 
 ## Limits
 

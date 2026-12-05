@@ -1,6 +1,6 @@
 # Rust crates
 
-zamn is written in Rust. The npm package, the CLI and every editor integration use the same crates.
+Zamn is written in Rust. The npm package, the CLI and every editor integration use the same crates.
 
 | Crate | What |
 |---|---|

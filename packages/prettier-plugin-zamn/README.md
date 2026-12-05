@@ -2,7 +2,7 @@
 
 [Documentation](https://zeokku.github.io/zamn/ecosystem/prettier)
 
-Formats [zamn](../../README.md) templates with [Prettier](https://prettier.io) 3.
+Formats [Zamn](../../README.md) templates with [Prettier](https://prettier.io) 3.
 
 ```sh
 bun add -d prettier prettier-plugin-zamn
@@ -35,9 +35,9 @@ bunx prettier --write "src/**/*.zamn"
 
 ## What it does
 
-- One statement per line, children in `{ }` blocks (the `{` at the end of the tag's line, the `}` on its own), every block indented with `tabWidth` / `useTabs`. Indentation means nothing to zamn, so this fixes misleading indentation without changing the output. Blocks written on one line are printed over several.
+- One statement per line, children in `{ }` blocks (the `{` at the end of the tag's line, the `}` on its own), every block indented with `tabWidth` / `useTabs`. Indentation means nothing to Zamn, so this fixes misleading indentation without changing the output. Blocks written on one line are printed over several.
 - An element whose only child is a line of text is written `tag text`.
-- `|{ }` text over several lines and `script` / `style` content are indented one level deeper; zamn strips the indentation their lines have in common, so the output doesn't change. Their content, text, escapes, mustaches, `= expr` and comments are copied as written.
+- `|{ }` text over several lines and `script` / `style` content are indented one level deeper; Zamn strips the indentation their lines have in common, so the output doesn't change. Their content, text, escapes, mustaches, `= expr` and comments are copied as written.
 - Attributes are quoted with `singleQuote`, separated as `zamnAttributeSeparator` says, and go one per line when there are more than `zamnMaxAttributesPerLine` or the head doesn't fit in `printWidth`. Inside `#{...}` they stay on the line.
 - At most one blank line between statements; no whitespace at the end of lines.
 

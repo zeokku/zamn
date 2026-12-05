@@ -8,7 +8,7 @@ braces.zamn:5:13: error[UNESCAPED_BRACE]: A `{` in text must be escaped
   hint: write `\{` for a literal brace
 braces.zamn:6:3: error[UNCLOSED_INTERPOLATION]: This `{{` is not closed
   hint: close it with `}}` on the same line
-braces.zamn:9:5: warning[MISLEADING_INDENTATION]: This line is indented as if it were nested, but indentation means nothing in zamn
+braces.zamn:9:5: warning[MISLEADING_INDENTATION]: This line is indented as if it were nested, but indentation means nothing in Zamn
   hint: wrap the children in `{ }` on the line above, or remove the indentation
 braces.zamn:10:10: error[UNSUPPORTED_SYNTAX]: Content on the `script` line is not supported
   hint: write the content on the lines below, and end it with `/script` on its own line

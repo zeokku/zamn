@@ -1,6 +1,6 @@
 <!-- Written by docs/scripts/token-stats.ts. Do not edit. -->
 
-| Page | | zamn, flat braces | zamn, one-line blocks | zamn, one-line blocks, simple values unquoted | zamn, formatted | HTML, minified | HTML, formatted |
+| Page | | Zamn, flat braces | Zamn, one-line blocks | Zamn, one-line blocks, simple values unquoted | Zamn, formatted | HTML, minified | HTML, formatted |
 |---|---|--:|--:|--:|--:|--:|--:|
 | `article` | OpenAI | 586 | 586 | 584 | 693 | 705 | 893 |
 | | Claude | — | — | — | — | — | — |

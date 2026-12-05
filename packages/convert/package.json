@@ -1,7 +1,7 @@
 {
   "name": "@zamn/convert",
   "version": "1.1.0",
-  "description": "Converts pug, HTML and Vue templates to zamn.",
+  "description": "Converts Pug, HTML and Vue templates to Zamn.",
   "license": "MIT",
   "repository": {
     "type": "git",

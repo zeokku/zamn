@@ -9,7 +9,7 @@ Usage: zamn [options] [file]
        zamn --validate [file...]
        zamn --hook
 
-Compiles a zamn template to HTML on stdout. Without a file, or with `-`, the
+Compiles a Zamn template to HTML on stdout. Without a file, or with `-`, the
 template is read from stdin. For a `.vue` file, its `<template lang="zamn">`
 is compiled.
 
@@ -52,7 +52,7 @@ Errors in a template read from stdin name it `<stdin>`.
 
 ## Vue components
 
-For a `.vue` file, zamn compiles its `<template lang="zamn">` and leaves the rest of the file alone. It finds the template as Vue does: the other blocks at the top of the file, such as `<script>` and `<style>`, are skipped whatever they contain, and the template ends at the first `</template>`. Errors carry their line and column in the `.vue` file. A `.vue` file without a zamn template is an error.
+For a `.vue` file, Zamn compiles its `<template lang="zamn">` and leaves the rest of the file alone. It finds the template as Vue does: the other blocks at the top of the file, such as `<script>` and `<style>`, are skipped whatever they contain, and the template ends at the first `</template>`. Errors carry their line and column in the `.vue` file. A `.vue` file without a Zamn template is an error.
 
 ## `--validate`
 
@@ -69,7 +69,7 @@ Every problem is printed to stderr, one per line, with its hint below it. Errors
 ```text
 page.zamn:4:5: warning[MISLEADING_INDENTATION]: This line is indented like a child of the line above, but it is a sibling
 page.zamn:7:14: error[JS_EXPRESSION]: JavaScript expressions are not supported in attribute values
-  hint: zamn has no JavaScript; quote the value, or write a binding such as `:href` for your framework
+  hint: Zamn has no JavaScript; quote the value, or write a binding such as `:href` for your framework
 ```
 
 Lines are 1-based, columns are 1-based. No HTML is written when there are errors; warnings are printed and the HTML is written all the same.

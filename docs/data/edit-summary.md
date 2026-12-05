@@ -1,6 +1,6 @@
 <!-- Written by docs/scripts/generation-stats.ts. Do not edit. -->
 
-| All edits | HTML | zamn, with the skill | zamn, with the skill and the compiler | HTML, one chat | zamn, with the skill and the compiler, one chat |
+| All edits | HTML | Zamn, with the skill | Zamn, with the skill and the compiler | HTML, one chat | Zamn, with the skill and the compiler, one chat |
 |---|--:|--:|--:|--:|--:|
 | Output, all | 4,884 | 5,333 | 6,198 | 5,263 | 5,569 |
 | of which thinking | 370 | 631 | 363 | 553 | 402 |

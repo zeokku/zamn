@@ -1,4 +1,4 @@
-//! zamn: a static way to write HTML with `{ }` blocks.
+//! Zamn: a static way to write HTML with `{ }` blocks.
 //!
 //! This crate ties the lexer, parser and code generator together.
 

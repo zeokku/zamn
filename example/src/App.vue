@@ -14,7 +14,7 @@ header {
     )
     span.plus +
     img(
-      alt="zamn logo"
+      alt="Zamn logo"
       src="./assets/zamn-logo.webp"
       width="129"
       height="48"

@@ -350,7 +350,7 @@ test("zamn's diagnostics are errors of the template, with a code and severity of
       "zamn/UNSUPPORTED_SYNTAX",
       "error",
       "\`if\` (control flow) is not supported",
-      "zamn has no control flow; use your framework's directives, e.g. \`div(v-if=\"cond\")\`",
+      "Zamn has no control flow; use your framework's directives, e.g. \`div(v-if=\"cond\")\`",
       "if x",
     ],
     [undefined, undefined, "Unexpected end of expression.", undefined, ""],
@@ -358,7 +358,7 @@ test("zamn's diagnostics are errors of the template, with a code and severity of
     [
       "zamn/MISLEADING_INDENTATION",
       "warning",
-      "This line is indented as if it were nested, but indentation means nothing in zamn",
+      "This line is indented as if it were nested, but indentation means nothing in Zamn",
       "wrap the children in \`{ }\` on the line above, or remove the indentation",
       "b bold",
     ],

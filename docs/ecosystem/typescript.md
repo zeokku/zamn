@@ -1,7 +1,7 @@
 # TypeScript
 
 `vue-language-plugin-zamn` teaches the [Vue language tools](https://github.com/vuejs/language-tools)
-to read zamn templates. With it, `<template lang="zamn">` is type checked by
+to read Zamn templates. With it, `<template lang="zamn">` is type checked by
 `vue-tsc`, and the Vue - Official extension gives you completion, hover, go to
 definition and rename in it, as in an HTML template.
 
@@ -38,7 +38,7 @@ vue-tsc --noEmit
 List.vue(7,50): error TS2339: Property 'nmae' does not exist on type '{ id: number; name: string; }'.
 ```
 
-The error points at the zamn source: line 7 is the `li` line.
+The error points at the Zamn source: line 7 is the `li` line.
 
 This plugin only teaches the language tools to read the template. Building it is up
 to [Vite](./vite).
@@ -50,7 +50,7 @@ and Node 22.12 or later.
 
 ## How it works
 
-The template is turned into HTML that Vue's compiler parses, and every position in the result is moved back onto the zamn source. That HTML comes from [`compileForTooling`](../reference/api#compilefortooling), not from `compile`, so a template with errors is still checked wherever it can be read, and expressions keep their exact positions. zamn's own errors are reported as template errors, and its warnings as warnings.
+The template is turned into HTML that Vue's compiler parses, and every position in the result is moved back onto the Zamn source. That HTML comes from [`compileForTooling`](../reference/api#compilefortooling), not from `compile`, so a template with errors is still checked wherever it can be read, and expressions keep their exact positions. Zamn's own errors are reported as template errors, and its warnings as warnings.
 
 ## Limits
 

@@ -1,6 +1,6 @@
 # Agent rules
 
-A compact description of zamn for coding agents. Paste it into `AGENTS.md`,
+A compact description of Zamn for coding agents. Paste it into `AGENTS.md`,
 `CLAUDE.md`, `.cursor/rules` or a system prompt, or point your agent at it.
 
 ```sh
@@ -15,4 +15,4 @@ The examples in it are checked against the compiler on every change, like the re
 of this documentation.
 
 For Claude Code, the [skill](./skill) has the same rules and is loaded only when a
-task involves zamn.
+task involves Zamn.

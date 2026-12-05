@@ -1,6 +1,6 @@
 # Claude Code skill
 
-A [skill](https://code.claude.com/docs/en/skills) that teaches Claude Code to write zamn, and a hook that checks every file it writes. Claude loads the skill on its own when a task touches `.zamn` files or `<template lang="zamn">`.
+A [skill](https://code.claude.com/docs/en/skills) that teaches Claude Code to write Zamn, and a hook that checks every file it writes. Claude loads the skill on its own when a task touches `.zamn` files or `<template lang="zamn">`.
 
 In the project's root:
 

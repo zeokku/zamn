@@ -92,13 +92,13 @@ p(title="a < b" data-html!="<b>bold</b>")
 
 ## No expressions
 
-A value is never evaluated: there is no JavaScript in zamn. Anything that looks like an expression (`href=url + "/x"`, `class=['a', 'b']`, `` title=`${x}` ``) is an error (`JS_EXPRESSION`):
+A value is never evaluated: there is no JavaScript in Zamn. Anything that looks like an expression (`href=url + "/x"`, `class=['a', 'b']`, `` title=`${x}` ``) is an error (`JS_EXPRESSION`):
 
 ```zamn error=JS_EXPRESSION
 a(href=base + "/docs") Docs
 ```
 
-In Vue, write a binding instead: its value is a string to zamn and an expression to Vue.
+In Vue, write a binding instead: its value is a string to Zamn and an expression to Vue.
 
 ```zamn
 a(:href="base + '/docs'") Docs

@@ -80,7 +80,7 @@ function readme(name: string, pm: PackageManager, parts: LayerManifest[]): strin
   );
   return `# ${name}
 
-Vite + Vue 3, with templates written in [zamn](https://zeokku.github.io/zamn/).
+Vite + Vue 3, with templates written in [Zamn](https://zeokku.github.io/zamn/).
 
 \`\`\`sh
 ${pm} install

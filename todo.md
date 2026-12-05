@@ -10,7 +10,7 @@ ok code is actually shown in separate sections but "step by step" should be rewo
 
 ## zamn-vue package which has that { render } object setup already
 
-## !convert docs to zamn using zamn-convert !
+## !convert docs to Zamn using zamn-convert !
 
 ## "The template is turned into HTML that Vue's compiler parses"
 
@@ -19,7 +19,7 @@ does -pug uses the same workflow?
 
 ## component names and eslint example should use kebab-case
 
-## ask prettier website to add zamn plugin to there
+## ask prettier website to add Zamn plugin to there
 
 ## better comments docs are wrong about `//! note` being alert as it needs extra space before
 
@@ -29,7 +29,7 @@ https://www.reddit.com/r/vuejs/comments/1c5wb86/cleaner_templates_using_pug_with
 
 # Markdown codeblocks don't have ```zamn highlighting.
 
-# Once zamn has more usage, open issues to add it to Linguist (GitHub highlighting) and other highlighters (highlight.js etc.)
+# Once Zamn has more usage, open issues to add it to Linguist (GitHub highlighting) and other highlighters (highlight.js etc.)
 
 # ? Make style={} syntax toggleable, so we can disable it? for react e.g.
 

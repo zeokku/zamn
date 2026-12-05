@@ -122,7 +122,7 @@ const ai: DefaultTheme.SidebarItem[] = [
   {
     text: "AI agents",
     items: [
-      { text: "Writing zamn with agents", link: "/ai/" },
+      { text: "Writing Zamn with agents", link: "/ai/" },
       { text: "Agent rules", link: "/ai/rules" },
       { text: "Claude Code skill", link: "/ai/skill" },
     ],
@@ -130,7 +130,7 @@ const ai: DefaultTheme.SidebarItem[] = [
 ];
 
 export default defineConfig({
-  title: "zamn",
+  title: "Zamn",
   // For meta tags and link previews, which show about 125 characters: shorter
   // than the homepage's tagline.
   description:
@@ -147,7 +147,7 @@ export default defineConfig({
   head: [
     ["link", { rel: "icon", href: "/zamn/favicon.ico", sizes: "16x16 32x32 48x48" }],
     ["meta", { name: "theme-color", content: "#212121" }],
-    ["meta", { property: "og:site_name", content: "zamn" }],
+    ["meta", { property: "og:site_name", content: "Zamn" }],
     // docs/public/og.jpg, written by `bun run docs:og`.
     ["meta", { property: "og:image", content: `${site}/og.jpg` }],
     ["meta", { property: "og:image:type", content: "image/jpeg" }],
@@ -229,7 +229,7 @@ export default defineConfig({
         // Otherwise llms.txt copies the homepage hero as it is, HTML tags
         // included.
         customTemplateVariables: {
-          title: "zamn",
+          title: "Zamn",
           description: "HTML without the angle brackets",
           details:
             "A modern and fast way to write HTML: `.class` and `#id` shorthands, `{ }` blocks instead of closing tags. Easy to read, quick to write, and with AI coding agent support for code generation.",

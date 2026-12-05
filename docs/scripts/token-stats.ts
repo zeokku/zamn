@@ -23,10 +23,10 @@ const out = resolve(docs, "data/token-stats.json");
 
 /** The forms each page is measured in. The zamn ones compile to the same HTML. */
 export const variants = {
-  zamnFlat: "zamn, flat braces",
-  zamnOneLine: "zamn, one-line blocks",
-  zamnUnquoted: "zamn, one-line blocks, simple values unquoted",
-  zamnFormatted: "zamn, formatted",
+  zamnFlat: "Zamn, flat braces",
+  zamnOneLine: "Zamn, one-line blocks",
+  zamnUnquoted: "Zamn, one-line blocks, simple values unquoted",
+  zamnFormatted: "Zamn, formatted",
   htmlMinified: "HTML, minified",
   htmlFormatted: "HTML, formatted",
 } as const;
@@ -341,14 +341,14 @@ function overheadTable(stats: Stats) {
   return [
     "<!-- Written by docs/scripts/token-stats.ts. Do not edit. -->",
     "",
-    "| Read once | OpenAI | Claude | Pages to break even, formatted zamn (OpenAI / Claude) | terse zamn (OpenAI / Claude) |",
+    "| Read once | OpenAI | Claude | Pages to break even, formatted Zamn (OpenAI / Claude) | terse Zamn (OpenAI / Claude) |",
     "|---|--:|--:|--:|--:|",
     ...rows.map(
       ([label, openai, claude]) =>
         `| ${label} | ${num(openai)} | ${num(claude)} | ${pair([openai, claude], "zamnFormatted")} | ${pair([openai, claude], "zamnUnquoted")} |`,
     ),
     "",
-    "Pages whose saving over formatted HTML, at this corpus's average, covers the tokens read once. Terse zamn is the smallest form: one-line blocks, simple values unquoted.",
+    "Pages whose saving over formatted HTML, at this corpus's average, covers the tokens read once. Terse Zamn is the smallest form: one-line blocks, simple values unquoted.",
     caption(stats),
   ].join("\n");
 }

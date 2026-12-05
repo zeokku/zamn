@@ -1,6 +1,6 @@
 # VS Code
 
-The [zamn extension](https://marketplace.visualstudio.com/items?itemName=zeokku.zamn-vscode) highlights and folds zamn templates:
+The [Zamn extension](https://marketplace.visualstudio.com/items?itemName=zeokku.zamn-vscode) highlights and folds Zamn templates:
 
 - in `.zamn` files;
 - in `<template lang="zamn">` in Vue components, alongside the [Vue - Official](https://marketplace.visualstudio.com/items?itemName=Vue.volar) extension.
@@ -41,7 +41,7 @@ The second scope is the one VS Code gives buffered comments in similar languages
 [Better Comments Next](https://marketplace.visualstudio.com/items?itemName=edwinhuish.better-comments-next) decorates `// TODO`, `// !` and the like. It reads the comment markers from the language of the file:
 
 - in a `.zamn` file, `//` and `/* */` comments are decorated. Better Comments reads a `!` straight after the marker as its "alert" tag, so `//! note` is shown as an alert;
-- in a `.vue` file the language is `vue`, whose only marker is `<!-- -->`. The zamn extension sets a default for `better-comments.languages` that gives `vue` the line comment `//`, so it works there too. If you set `better-comments.languages` yourself, your value replaces that default, so include the entry:
+- in a `.vue` file the language is `vue`, whose only marker is `<!-- -->`. The Zamn extension sets a default for `better-comments.languages` that gives `vue` the line comment `//`, so it works there too. If you set `better-comments.languages` yourself, your value replaces that default, so include the entry:
 
   ```jsonc
   "better-comments.languages": [

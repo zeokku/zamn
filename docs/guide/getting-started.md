@@ -2,7 +2,7 @@
 
 ## Try it
 
-The quickest way is the [playground](../playground): type zamn on the left and see the HTML on the right.
+The quickest way is the [playground](../playground): type Zamn on the left and see the HTML on the right.
 
 ## Install
 
@@ -99,7 +99,7 @@ pnpm create @zamn/vue
 
 :::
 
-This creates a Vite + Vue project with its templates in zamn, and asks whether to add ESLint and Prettier.
+This creates a Vite + Vue project with its templates in Zamn, and asks whether to add ESLint and Prettier.
 
 In an existing project, `<template lang="zamn">` works in single-file components once Vite knows how to compile it. The [ecosystem overview](../ecosystem/overview) sets up the build, type checking, linting, formatting and editor support, one step at a time.
 
@@ -128,7 +128,7 @@ nav {
 
 ```text
 page.zamn:2:10: error[JS_EXPRESSION]: JavaScript expressions are not supported in attribute values
-  hint: zamn has no JavaScript; quote the value, or write a binding such as `:href` for your framework
+  hint: Zamn has no JavaScript; quote the value, or write a binding such as `:href` for your framework
 ```
 
 Warnings, such as a line indented as if it were a child when it isn't, are printed the same way, as `warning[CODE]`, and the template still compiles. All codes are listed under [Diagnostics](../reference/diagnostics).

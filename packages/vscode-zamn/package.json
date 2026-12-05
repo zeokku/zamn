@@ -1,8 +1,8 @@
 {
   "name": "zamn-vscode",
-  "displayName": "zamn",
+  "displayName": "Zamn",
   "version": "1.1.0",
-  "description": "Syntax highlighting and folding for zamn templates, in .zamn files and in Vue single-file components.",
+  "description": "Syntax highlighting and folding for Zamn templates, in .zamn files and in Vue single-file components.",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -28,7 +28,7 @@
     "languages": [
       {
         "id": "zamn",
-        "aliases": ["zamn"],
+        "aliases": ["Zamn", "zamn"],
         "extensions": [".zamn"],
         "icon": {
           "light": "./images/file-icon.png",

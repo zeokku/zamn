@@ -13,7 +13,7 @@ In ESLint the codes are prefixed with `zamn/` (`zamn/JS_EXPRESSION`): errors are
 
 ### `UNSUPPORTED_SYNTAX`
 
-A statement zamn doesn't have. The hint says what to write instead.
+A statement Zamn doesn't have. The hint says what to write instead.
 
 ### `JS_EXPRESSION`
 
@@ -69,7 +69,7 @@ p Some text
 
 ### `UNEXPECTED_TEXT`
 
-Something zamn can't read, such as a statement that starts with `{{` or `#{` (start text with `|`), or text straight after the `)` of the attributes (write a space first).
+Something Zamn can't read, such as a statement that starts with `{{` or `#{` (start text with `|`), or text straight after the `)` of the attributes (write a space first).
 
 ```zamn error=UNEXPECTED_TEXT
 p {

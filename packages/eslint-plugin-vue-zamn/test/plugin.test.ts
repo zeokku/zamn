@@ -97,7 +97,7 @@ test("no-parsing-error: zamn's errors, with their hints, over their whole range"
     }
   `);
   expect(await lint(code)).toEqual([
-    "3:3 vue-zamn/no-parsing-error: \`if\` (control flow) is not supported: zamn has no control flow; use your framework's directives, e.g. \`div(v-if=\"cond\")\`.",
+    "3:3 vue-zamn/no-parsing-error: \`if\` (control flow) is not supported: Zamn has no control flow; use your framework's directives, e.g. \`div(v-if=\"cond\")\`.",
     // Expressions are parsed by vue-eslint-parser, and stay with Vue's rule.
     "4:12 vue/no-parsing-error: Parsing error: Unexpected end of expression.",
     "5:3 vue-zamn/no-parsing-error: A line of HTML is not supported: write it as an element (\`b bold\`); text is escaped.",
@@ -126,7 +126,7 @@ test("no-misleading-indentation: a line indented as a child, without { }", async
     }
   `);
   expect(await lint(code)).toEqual([
-    "4:5 warn vue-zamn/no-misleading-indentation: This line is indented as if it were nested, but indentation means nothing in zamn: wrap the children in \`{ }\` on the line above, or remove the indentation.",
+    "4:5 warn vue-zamn/no-misleading-indentation: This line is indented as if it were nested, but indentation means nothing in Zamn: wrap the children in \`{ }\` on the line above, or remove the indentation.",
   ]);
   const [result] = await eslint().lintText(code, { filePath });
   expect(result!.messages[0]).toMatchObject({ line: 4, column: 5, endLine: 4, endColumn: 11 });

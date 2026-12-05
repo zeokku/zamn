@@ -2,7 +2,7 @@
 
 [Documentation](https://zeokku.github.io/zamn/guide/getting-started#in-a-vue-project)
 
-Creates a Vite + Vue 3 project with its templates written in [zamn](../../README.md), type checked by `vue-tsc` through `vue-language-plugin-zamn`.
+Creates a Vite + Vue 3 project with its templates written in [Zamn](../../README.md), type checked by `vue-tsc` through `vue-language-plugin-zamn`.
 
 ```sh
 bun create @zamn/vue    # or: npm create @zamn/vue, pnpm create @zamn/vue

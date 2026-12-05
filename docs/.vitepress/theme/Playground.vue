@@ -11,7 +11,7 @@ import { loadMonaco, themes, type Monaco } from "./monaco";
 type Api = typeof import("zamn");
 type Converter = typeof import("@zamn/convert");
 type Mode = "zamn" | "html" | "pug";
-const modes: Record<Mode, string> = { zamn: "zamn", html: "HTML → zamn", pug: "pug → zamn" };
+const modes: Record<Mode, string> = { zamn: "Zamn", html: "HTML → Zamn", pug: "Pug → Zamn" };
 interface Problem {
   code: string;
   severity: "error" | "warning";
@@ -356,7 +356,7 @@ const labels = computed(() =>
         Formatted
       </label>
       <button v-else type="button" :disabled="!result.output" @click="setMode('zamn', result.output)">
-        Open in zamn
+        Open in Zamn
       </button>
       <button type="button" @click="share">{{ copied ? "Link copied" : "Copy link" }}</button>
     </div>

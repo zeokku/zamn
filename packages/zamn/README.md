@@ -1,4 +1,4 @@
-# zamn
+# Zamn
 
 [Documentation](https://zeokku.github.io/zamn/) · [Playground](https://zeokku.github.io/zamn/playground)
 
@@ -34,4 +34,4 @@ const { code, map, warnings } = compile(source, {
 const { ast, diagnostics } = parse(source); // ranges and locs are UTF-16, ESLint style
 ```
 
-The [JavaScript API](https://zeokku.github.io/zamn/reference/api) has `compile`, `parse` and `lex`, their options and types. In Vue, [Vite](https://zeokku.github.io/zamn/ecosystem/vite) compiles `<template lang="zamn">` with this package, and zamn has plugins for [TypeScript](https://zeokku.github.io/zamn/ecosystem/typescript), [ESLint](https://zeokku.github.io/zamn/ecosystem/eslint), [Prettier](https://zeokku.github.io/zamn/ecosystem/prettier) and [VS Code](https://zeokku.github.io/zamn/ecosystem/vscode).
+The [JavaScript API](https://zeokku.github.io/zamn/reference/api) has `compile`, `parse` and `lex`, their options and types. In Vue, [Vite](https://zeokku.github.io/zamn/ecosystem/vite) compiles `<template lang="zamn">` with this package, and Zamn has plugins for [TypeScript](https://zeokku.github.io/zamn/ecosystem/typescript), [ESLint](https://zeokku.github.io/zamn/ecosystem/eslint), [Prettier](https://zeokku.github.io/zamn/ecosystem/prettier) and [VS Code](https://zeokku.github.io/zamn/ecosystem/vscode).

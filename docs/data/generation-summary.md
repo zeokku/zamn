@@ -1,6 +1,6 @@
 <!-- Written by docs/scripts/generation-stats.ts. Do not edit. -->
 
-| All pages | HTML | zamn, with the skill | zamn, skill asking for the tersest form | zamn, skill with a checklist | zamn, with the skill and the compiler | HTML, one chat | zamn, with the skill, one chat |
+| All pages | HTML | Zamn, with the skill | Zamn, skill asking for the tersest form | Zamn, skill with a checklist | Zamn, with the skill and the compiler | HTML, one chat | Zamn, with the skill, one chat |
 |---|--:|--:|--:|--:|--:|--:|--:|
 | Output, all | 9,749 | 8,873 | 9,857 | 8,823 | 15,167 | 11,048 | 9,280 |
 | of which thinking | 639 | 1,819 | 3,510 | 1,871 | 1,274 | 1,434 | 2,194 |

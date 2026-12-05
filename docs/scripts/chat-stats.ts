@@ -86,7 +86,7 @@ interface ArmSpec {
 }
 export const arms = {
   html: { label: "HTML", lang: "html", skill: false, hook: false, cli: false },
-  zamn: { label: "zamn: skill, hook, Bash zamn", lang: "zamn", skill: true, hook: true, cli: true },
+  zamn: { label: "Zamn: skill, hook, Bash zamn", lang: "zamn", skill: true, hook: true, cli: true },
 } satisfies Record<string, ArmSpec>;
 export type Arm = keyof typeof arms;
 const spec = (a: Arm): ArmSpec => arms[a];

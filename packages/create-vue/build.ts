@@ -33,7 +33,7 @@ const FEATURES: Record<Exclude<Layer, "base">, { files: string[]; dependencies: 
 
 /** The project's README describes each script with these. */
 const SCRIPTS: Record<string, string> = {
-  dev: "the dev server: Vite compiles `<template lang=\"zamn\">` with zamn ([vite.config.ts](vite.config.ts))",
+  dev: "the dev server: Vite compiles `<template lang=\"zamn\">` with Zamn ([vite.config.ts](vite.config.ts))",
   build: "type check, then build for production",
   preview: "serve the production build",
   "type-check": "`vue-tsc` checks the templates through `vue-language-plugin-zamn` ([tsconfig.app.json](tsconfig.app.json))",

@@ -1,7 +1,7 @@
 {
   "name": "@zamn/create-vue",
   "version": "1.1.0",
-  "description": "Creates a Vite + Vue project with its templates in zamn.",
+  "description": "Creates a Vite + Vue project with its templates in Zamn.",
   "license": "MIT",
   "repository": {
     "type": "git",

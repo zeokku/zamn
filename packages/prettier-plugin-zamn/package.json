@@ -1,7 +1,7 @@
 {
   "name": "prettier-plugin-zamn",
   "version": "1.1.0",
-  "description": "Prettier plugin for zamn templates.",
+  "description": "Prettier plugin for Zamn templates.",
   "license": "MIT",
   "repository": {
     "type": "git",

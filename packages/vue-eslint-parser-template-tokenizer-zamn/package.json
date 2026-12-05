@@ -1,7 +1,7 @@
 {
   "name": "vue-eslint-parser-template-tokenizer-zamn",
   "version": "1.1.0",
-  "description": "Template tokenizer that lets vue-eslint-parser read zamn templates in single-file components.",
+  "description": "Template tokenizer that lets vue-eslint-parser read Zamn templates in single-file components.",
   "license": "MIT",
   "repository": {
     "type": "git",

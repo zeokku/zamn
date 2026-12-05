@@ -3,7 +3,7 @@
 [Documentation](https://zeokku.github.io/zamn/ecosystem/typescript)
 
 [Vue language tools](https://github.com/vuejs/language-tools) (Volar) plugin for
-[zamn](../../README.md) templates in single-file components. With it,
+[Zamn](../../README.md) templates in single-file components. With it,
 `<template lang="zamn">` is type checked by `vue-tsc` and gets completion,
 hover, go to definition and rename in the editor, like an HTML template.
 
@@ -44,12 +44,12 @@ template; compiling it in your build is up to the bundler.
 ## How it works
 
 The template is turned into HTML, Vue's compiler parses that, and every offset
-in the result is moved back onto the zamn source. The HTML is not what
+in the result is moved back onto the Zamn source. The HTML is not what
 `compile()` produces but what `compileForTooling()` does: a template with errors
 still gets checked where it can be read, and source text is copied without
 changing its length so positions inside expressions stay exact.
 
-zamn's own diagnostics are reported as template errors, and its warnings (`MISLEADING_INDENTATION`) as template warnings. The editor shows both; `vue-tsc` reports type errors only, as it does for HTML templates.
+Zamn's own diagnostics are reported as template errors, and its warnings (`MISLEADING_INDENTATION`) as template warnings. The editor shows both; `vue-tsc` reports type errors only, as it does for HTML templates.
 
 Vue's directive comments, such as `@vue-generic {T}` or `@vue-expect-error`, must reach Vue's compiler, so write them as `//!` comments (which become HTML comments), not `//`.
 
