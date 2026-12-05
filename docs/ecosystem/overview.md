@@ -12,10 +12,11 @@ separate package, so add only what you use.
 | `prettier-plugin-zamn` | formats `.zamn` files and `<template lang="zamn">` | [Prettier](./prettier) |
 | zamn for VS Code | syntax highlighting and folding in `.zamn` files and Vue components | [VS Code](./vscode) |
 | `@zamn/convert` | converts pug, HTML and Vue templates to zamn | [Convert](./convert) |
+| `@zamn/create-vue` | creates a Vite + Vue project in zamn, with the build and type checking set up, and ESLint and Prettier if you pick them | [Getting started](../guide/getting-started#in-a-vue-project) |
 
 ## Set up a Vue project
 
-Starting from a Vue + Vite project (`bun create vue`, say), these six steps are the whole setup. Each links to its own page, with the details and options.
+For a new project, `bun create @zamn/vue` does these steps for you, ESLint and Prettier if you pick them. For an existing Vue + Vite project, these six steps are the whole setup. Each links to its own page, with the details and options.
 
 ### 1. Build
 

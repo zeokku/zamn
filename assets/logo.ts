@@ -1,5 +1,6 @@
-// Writes the logo's sizes from the generated source image, for the docs and
-// the VS Code extension. The outputs are gitignored; `bun run logo` (and the
+// Writes the logo's sizes from the generated source image, for the docs, the
+// VS Code extension and the example app. The outputs are gitignored, but for
+// the example's copy, which @zamn/create-vue ships; `bun run logo` (and the
 // docs' dev/build and the extension's package scripts) write them.
 import { join } from "node:path";
 import sharp from "sharp";
@@ -119,7 +120,9 @@ const tight = (w: number) => render(w, Math.round((mark.height * w) / mark.width
 out("assets/logo/zamn-logo.png", await tight(1200));
 const docsLogo = out("assets/logo/zamn-logo-512.png", await tight(512));
 out("assets/logo/zamn-logo-512.avif", await sharp(docsLogo).avif({ quality: 50 }).toBuffer());
-out("assets/logo/zamn-logo-512.webp", await sharp(docsLogo).webp({ quality: 80, effort: 5 }).toBuffer());
+const webp = out("assets/logo/zamn-logo-512.webp", await sharp(docsLogo).webp({ quality: 80, effort: 5 }).toBuffer());
+// The example app's header, next to Vue's logo.
+out("example/src/assets/zamn-logo.webp", webp);
 // Wide, 2:1, with a margin.
 for (const w of [1600, 1200, 800, 400]) {
   out(`assets/logo/zamn-logo-${w}x${w / 2}.png`, await render(w, w / 2, 0.84));

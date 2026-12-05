@@ -21,9 +21,29 @@
   --vt-c-text-dark-2: rgba(235, 235, 235, 0.64);
 }
 
+/* zamn's palette, from its documentation site */
+:root {
+  --zamn-rgb-fg: 184 175 230;
+  --zamn-rgb-bg: 33 33 33;
+  --zamn-rgb-bg-light: 246 245 251;
+  --zamn-rgb-accent: 84 104 197;
+  --zamn-rgb-accent-light: 128 146 232;
+}
+
 /* semantic color variables for this project */
 :root {
-  --color-background: var(--vt-c-white);
+  --color-background: rgb(var(--zamn-rgb-bg-light));
+  /* Soft colour behind everything, as on zamn's documentation site. */
+  --color-backdrop:
+    radial-gradient(42rem 32rem at 8% -6%, rgb(var(--zamn-rgb-accent) / 0.16), transparent 70%),
+    radial-gradient(38rem 30rem at 96% 4%, rgb(var(--zamn-rgb-fg) / 0.3), transparent 70%),
+    radial-gradient(
+      46rem 36rem at 60% 110%,
+      rgb(var(--zamn-rgb-accent-light) / 0.14),
+      transparent 70%
+    );
+  --color-zamn: rgb(var(--zamn-rgb-accent));
+  --color-zamn-hover: rgb(var(--zamn-rgb-accent) / 0.2);
   --color-background-soft: var(--vt-c-white-soft);
   --color-background-mute: var(--vt-c-white-mute);
 
@@ -38,7 +58,12 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-background: var(--vt-c-black);
+    --color-background: rgb(var(--zamn-rgb-bg));
+    --color-backdrop:
+      radial-gradient(42rem 32rem at 8% -6%, rgb(var(--zamn-rgb-accent) / 0.22), transparent 70%),
+      radial-gradient(38rem 30rem at 96% 4%, rgb(var(--zamn-rgb-fg) / 0.1), transparent 70%),
+      radial-gradient(46rem 36rem at 60% 110%, rgb(var(--zamn-rgb-accent) / 0.14), transparent 70%);
+    --color-zamn: rgb(var(--zamn-rgb-accent-light));
     --color-background-soft: var(--vt-c-black-soft);
     --color-background-mute: var(--vt-c-black-mute);
 
@@ -61,7 +86,8 @@
 body {
   min-height: 100vh;
   color: var(--color-text);
-  background: var(--color-background);
+  background: var(--color-backdrop), var(--color-background);
+  background-attachment: fixed;
   transition:
     color 0.5s,
     background-color 0.5s;

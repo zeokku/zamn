@@ -116,6 +116,7 @@ Class shorthands take Tailwind-style names: `md:flex`, `w-1/2`, `px-2.5`, `[&>*]
 | `packages/eslint-plugin-vue-zamn` | [eslint-plugin-vue-zamn](https://www.npmjs.com/package/eslint-plugin-vue-zamn) | ESLint plugin: a config that sets up the tokenizer and eslint-plugin-vue for zamn, and rules of its own |
 | `packages/vscode-zamn` | [zamn-vscode](https://marketplace.visualstudio.com/items?itemName=zeokku.zamn-vscode) | VS Code extension: syntax highlighting and folding for `.zamn` files and `<template lang="zamn">` |
 | `packages/convert` | [@zamn/convert](https://www.npmjs.com/package/@zamn/convert) | pug, HTML and Vue templates to zamn, and the `zamn-convert` CLI; its tests hold pug's own test cases |
+| `packages/create-vue` | [@zamn/create-vue](https://www.npmjs.com/package/@zamn/create-vue) | `npm create @zamn/vue`: a new Vite + Vue project in zamn, with ESLint and Prettier if you pick them |
 | `example` | | Vue's starter app in zamn, with Vite, vue-tsc, ESLint and Prettier set up |
 | `docs` | | the documentation site (VitePress), with the playground, the blog and the token measurements |
 | `agents` | | rules to paste into an agent's context so it writes valid zamn |

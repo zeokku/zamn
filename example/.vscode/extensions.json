@@ -1,6 +1,7 @@
 {
   "recommendations": [
     "Vue.volar",
+    "zeokku.zamn-vscode",
     "dbaeumer.vscode-eslint",
     "EditorConfig.EditorConfig",
     "esbenp.prettier-vscode"

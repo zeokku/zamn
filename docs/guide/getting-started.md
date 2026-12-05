@@ -83,7 +83,25 @@ const { code, map, warnings } = compile(source, { filename: "page.zamn", sourceM
 
 ## In a Vue project
 
-`<template lang="zamn">` works in single-file components once Vite knows how to compile it. The [ecosystem overview](../ecosystem/overview) sets up the build, type checking, linting, formatting and editor support, one step at a time.
+::: code-group
+
+```sh [bun]
+bun create @zamn/vue
+```
+
+```sh [npm]
+npm create @zamn/vue
+```
+
+```sh [pnpm]
+pnpm create @zamn/vue
+```
+
+:::
+
+This creates a Vite + Vue project with its templates in zamn, and asks whether to add ESLint and Prettier.
+
+In an existing project, `<template lang="zamn">` works in single-file components once Vite knows how to compile it. The [ecosystem overview](../ecosystem/overview) sets up the build, type checking, linting, formatting and editor support, one step at a time.
 
 ```vue
 <script setup lang="ts">

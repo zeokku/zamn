@@ -2,7 +2,9 @@
 
 Vue's starter app (`bun create vue`), with every template written in
 [zamn](../README.md) and the tooling set up around it. The packages come from
-this repository's workspace.
+this repository's workspace. For a new project, `bun create @zamn/vue`
+([@zamn/create-vue](../packages/create-vue)) generates this app, without
+LintProblems.vue.
 
 ```sh
 bun install          # in the repository root
@@ -18,7 +20,7 @@ bun dev
 | `bun run lint`             | ESLint and eslint-plugin-vue read the templates, set up by `eslint-plugin-vue-zamn`                  | [eslint.config.ts](eslint.config.ts)     |
 | `bun run format`           | Prettier formats the templates with `prettier-plugin-zamn`                                          | [prettier.config.ts](prettier.config.ts) |
 
-To see them at work, change `h1.green= msg` in
+To see them at work, change `h1.zamn= msg` in
 [src/components/HelloWorld.vue](src/components/HelloWorld.vue) to `= mgs` and
 run `bun run type-check`, or add `v-for="n in 2"` to a tag and run
 `bun run lint`.

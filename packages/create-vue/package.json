@@ -1,0 +1,31 @@
+{
+  "name": "@zamn/create-vue",
+  "version": "1.1.0",
+  "description": "Creates a Vite + Vue project with its templates in zamn.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zeokku/zamn.git",
+    "directory": "packages/create-vue"
+  },
+  "homepage": "https://zeokku.github.io/zamn/guide/getting-started#in-a-vue-project",
+  "type": "module",
+  "bin": {
+    "create-vue": "./dist/index.js"
+  },
+  "files": ["dist"],
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "keywords": ["zamn", "vue", "vite", "create", "template", "starter"],
+  "scripts": {
+    "build": "tsc -p . && bun build.ts",
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "@clack/prompts": "^1.9.0",
+    "@types/node": "^24.13.4",
+    "typescript": "^7.0.2",
+    "zamn": "workspace:~"
+  }
+}

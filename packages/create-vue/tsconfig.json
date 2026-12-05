@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    // build.ts bundles src/ into dist/index.js; tsc only checks the types.
+    "noEmit": true,
+    // The CLI runs on Node. Node's types alone, at the version example/ uses,
+    // so a second @types/node (Bun's) isn't loaded beside it.
+    "types": ["node"]
+  }
+}
