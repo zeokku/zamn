@@ -114,7 +114,7 @@ div(
 
 ## Errors
 
-A template with errors is not formatted: Prettier reports the first error as a syntax error, with its position. Warnings don't stop it.
+A template with errors, the ones [`compile`](../reference/api#compile) reports, is not formatted: Prettier reports the first error as a syntax error, with its position. Warnings don't stop it.
 
 ## In VS Code
 

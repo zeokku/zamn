@@ -7,4 +7,4 @@ const wasm: WasmModule = createRequire(import.meta.url)("../pkg/node/zamn_wasm.j
 
 export { ZamnError } from "./api.js";
 export type * from "./types.js";
-export const { lex, parse, compile, compileForTooling } = makeApi(wasm);
+export const { lex, parse, compile, compileForTooling, validate } = makeApi(wasm);

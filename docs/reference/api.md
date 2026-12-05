@@ -4,15 +4,16 @@
 bun add zamn
 ```
 
-The package is the Rust compiler built to WebAssembly. It has four functions, all synchronous:
+The package is the Rust compiler built to WebAssembly. It has five functions, all synchronous:
 
 ```ts
-import { compile, compileForTooling, lex, parse, ZamnError } from "zamn";
+import { compile, compileForTooling, lex, parse, validate, ZamnError } from "zamn";
 ```
 
 | | Returns | Throws |
 |---|---|---|
 | [`compile(source, options?)`](#compile) | `{ code, map, warnings }` | a [`ZamnError`](#zamnerror) if the template has errors |
+| [`validate(source)`](#validate) | `Diagnostic[]` | never |
 | [`parse(source)`](#parse) | `{ ast, diagnostics }` | never |
 | [`lex(source)`](#lex) | `{ tokens, diagnostics }` | never |
 | [`compileForTooling(source)`](#compilefortooling) | `{ html, segments, diagnostics }` | never |
@@ -132,6 +133,14 @@ interface Position {
 ```
 
 Every code is listed under [Diagnostics](./diagnostics).
+
+## validate
+
+```ts
+function validate(source: string): Diagnostic[];
+```
+
+The errors and warnings `compile` would report, in source order, without compiling or throwing: an empty list for a valid template. It is what `zamn --validate` checks, and cheaper than `parse` when the tree isn't needed.
 
 ## parse
 

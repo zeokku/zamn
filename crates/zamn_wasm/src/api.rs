@@ -29,6 +29,12 @@ pub fn parse(source: &str) -> String {
     })
 }
 
+/// `[diagnostic, ...]`
+pub fn validate(source: &str) -> String {
+    let src = Source::new(source);
+    json_string(&src.js(zamn::validate(source).as_slice()))
+}
+
 /// `{ html, segments, diagnostics }`
 pub fn compile_for_tooling(source: &str) -> String {
     let src = Source::new(source);
@@ -287,6 +293,34 @@ mod tests {
                 },
             })
         );
+    }
+
+    #[test]
+    fn validate_reports_what_compile_reports() {
+        let source = "p {\n  input 😀\n  b= x";
+        let v: Value = serde_json::from_str(&super::validate(source)).unwrap();
+        let compiled = compile(source, "{}");
+        let codes: Vec<_> = v
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|d| d["code"].clone())
+            .collect();
+        assert_eq!(
+            codes,
+            [json!("UNCLOSED_BRACE"), json!("SELF_CLOSING_CONTENT")]
+        );
+        for (d, c) in v
+            .as_array()
+            .unwrap()
+            .iter()
+            .zip(compiled["diagnostics"].as_array().unwrap())
+        {
+            for key in ["code", "severity", "message", "hint", "range", "loc"] {
+                assert_eq!(d[key], c[key], "{key}");
+            }
+        }
+        assert_eq!(super::validate("p ok"), "[]");
     }
 
     #[test]

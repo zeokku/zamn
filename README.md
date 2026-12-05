@@ -109,7 +109,7 @@ Class shorthands take Tailwind-style names: `md:flex`, `w-1/2`, `px-2.5`, `[&>*]
 | `crates/zamn_codegen` | AST to HTML and source map v3 |
 | `crates/zamn` | `compile()`, the `zamn` CLI |
 | `crates/zamn_wasm` | WebAssembly bindings |
-| `packages/zamn` | npm package: sync `lex`, `parse`, `compile`, `compileForTooling` |
+| `packages/zamn` | npm package: sync `lex`, `parse`, `compile`, `validate`, `compileForTooling` |
 | `packages/prettier-plugin-zamn` | Prettier plugin: formats `.zamn` files |
 | `packages/vue-language-plugin-zamn` | Vue language tools (Volar) plugin: type checking and editor support for `<template lang="zamn">` |
 | `packages/vue-eslint-parser-template-tokenizer-zamn` | ESLint: lets vue-eslint-parser read `<template lang="zamn">` |

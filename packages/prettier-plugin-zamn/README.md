@@ -43,7 +43,7 @@ bunx prettier --write "src/**/*.zamn"
 
 The compiled HTML does not change, with one exception: the continuation lines of an attribute value that spans several lines are re-indented with the attribute.
 
-A template with errors is not formatted: the first error is thrown as a syntax error. Warnings don't stop it.
+A template with errors, the ones `compile` reports, is not formatted: the first error is thrown as a syntax error. Warnings don't stop it.
 
 See [the documentation](../../docs/ecosystem/prettier.md).
 

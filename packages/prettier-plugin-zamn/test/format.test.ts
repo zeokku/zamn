@@ -617,4 +617,6 @@ test("a template with errors is refused with a location", async () => {
     expect(e.loc.start).toEqual({ line: 2, column: 1 });
   }
   expect(format("div {\n  p x\n")).rejects.toThrow("never closed");
+  // What compile() refuses, such as content in a void element, too.
+  expect(format("div {\n  input hi\n}\n")).rejects.toThrow("void element");
 });

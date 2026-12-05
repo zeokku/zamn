@@ -39,6 +39,11 @@ export interface Api {
   /** Throws a `ZamnError` if the template has errors; warnings are returned. */
   compile(source: string, options?: CompileOptions): CompileResult;
   /**
+   * The errors and warnings `compile` would report, without compiling. Never
+   * throws; an empty list when the template is valid.
+   */
+  validate(source: string): Diagnostic[];
+  /**
    * HTML for language tooling, such as Vue's language tools, mapped exactly
    * back to the template. Never throws; problems are returned as diagnostics.
    */
@@ -64,6 +69,10 @@ export function makeApi(wasm: WasmModule): Api {
         throw new ZamnError([...errors, ...warnings]);
       }
       return { code: result.code, map: result.map, warnings: result.diagnostics };
+    },
+
+    validate(source) {
+      return JSON.parse(wasm.validate(source));
     },
 
     compileForTooling(source) {

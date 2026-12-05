@@ -18,6 +18,12 @@ pub fn parse(source: &str) -> String {
     api::parse(source)
 }
 
+/// `[diagnostic, ...]`
+#[wasm_bindgen]
+pub fn validate(source: &str) -> String {
+    api::validate(source)
+}
+
 /// `{ html, segments, diagnostics }`
 #[wasm_bindgen(js_name = compileForTooling)]
 pub fn compile_for_tooling(source: &str) -> String {

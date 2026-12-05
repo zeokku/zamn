@@ -8,17 +8,17 @@ import type {
   SupportLanguage,
   SupportOptions,
 } from "prettier";
-import { lex, parse as check } from "zamn";
+import { lex, validate } from "zamn";
 import { print, type Options } from "./print.js";
 import { Builder, ZamnSyntaxError, type Root } from "./tree.js";
 
 export type { Root } from "./tree.js";
 
 function parse(text: string): Root {
-  // Formatting a template with errors could silently drop the parts the
-  // lexer skipped, so refuse instead. Warnings are fine: formatting fixes
-  // misleading indentation, the only one.
-  const error = check(text).diagnostics.find((d) => d.severity === "error");
+  // A template with errors is refused, as compile() refuses it: formatting
+  // could silently drop the parts the lexer skipped. Warnings are fine:
+  // formatting fixes misleading indentation, the only one.
+  const error = validate(text).find((d) => d.severity === "error");
   if (error) {
     throw new ZamnSyntaxError(error.hint ? `${error.message}. ${error.hint}` : error.message, error.loc);
   }

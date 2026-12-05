@@ -5,4 +5,4 @@ import { makeApi } from "./api.js";
 export { ZamnError } from "./api.js";
 export type * from "./types.js";
 export default init;
-export const { lex, parse, compile, compileForTooling } = makeApi(wasm);
+export const { lex, parse, compile, compileForTooling, validate } = makeApi(wasm);

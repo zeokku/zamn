@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import { originalPositionFor, TraceMap } from "@jridgewell/trace-mapping";
-import { compile, compileForTooling, lex, parse, ZamnError, type CompileResult } from "zamn";
+import { compile, compileForTooling, lex, parse, validate, ZamnError, type CompileResult } from "zamn";
 import { zamn } from "../../../tests/zamn.ts";
 
 test("compiles the brace example", () => {
@@ -226,4 +226,20 @@ test("compileForTooling never throws, and reports what compile reports", () => {
     ["UNCLOSED_BRACE", "{"],
     ["SELF_CLOSING_CONTENT", "input"],
   ]);
+});
+
+test("validate reports what compile would, without throwing", () => {
+  expect(validate("p ok")).toEqual([]);
+  const source = "p {\n  input hi\n  b= x";
+  const diagnostics = validate(source);
+  expect(diagnostics.map((d) => [d.code, d.severity, source.slice(...d.range)])).toEqual([
+    ["UNCLOSED_BRACE", "error", "{"],
+    ["SELF_CLOSING_CONTENT", "error", "input"],
+  ]);
+  try {
+    compile(source);
+  } catch (error) {
+    expect((error as ZamnError).diagnostics.map((d) => d.code)).toEqual(diagnostics.map((d) => d.code));
+  }
+  expect(validate("div {\n  p a\n    p b\n}").map((d) => d.severity)).toEqual(["warning"]);
 });

@@ -1,4 +1,5 @@
-// The shapes returned by `lex`, `parse`, `compile` and `compileForTooling`. They mirror the Rust
+// The shapes returned by `lex`, `parse`, `compile`, `validate` and
+// `compileForTooling`. They mirror the Rust
 // types (crates/zamn_lexer, crates/zamn_parser), with byte spans turned into
 // `range` and `loc` by crates/zamn_wasm.
 
@@ -162,4 +163,5 @@ export interface WasmModule {
   parse(source: string): string;
   compile(source: string, options: string): string;
   compileForTooling(source: string): string;
+  validate(source: string): string;
 }

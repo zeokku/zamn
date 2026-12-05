@@ -142,6 +142,12 @@ pub fn compile_vue(sfc: &str, options: &CompileOptions) -> Option<Compiled> {
     })
 }
 
+/// The errors and warnings `compile` would report, in source order, without
+/// the HTML. What `zamn --validate` checks.
+pub fn validate(source: &str) -> Vec<Diagnostic> {
+    generate(source, &CompileOptions::default()).2
+}
+
 /// HTML for language tooling, with an exact map back to the template.
 pub struct Tooling {
     pub html: String,
