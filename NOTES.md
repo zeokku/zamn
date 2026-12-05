@@ -269,13 +269,24 @@ the current agent advice is here.
 
 ## zamn in the Vue language tools
 
-Seen in `@vue/language-core` and `@vue/language-service` 3.3.14:
+Seen in `@vue/language-core` and `@vue/language-service` 3.3.14, and still so in 3.4.0:
 
-- vue-tsc 3.3 needs a TypeScript with the JS API: it reads `typescript/lib/tsc.js` and patches it. The `typescript` 7.0 package has none (its main export is `lib/version.cjs`, and `lib/tsc.js` only launches the native binary), so vue-language-plugin-zamn and the example keep TypeScript 6 while the other packages build with 7.
+- vue-tsc 3.3 and 3.4 need a TypeScript with the JS API: they read `typescript/lib/tsc.js` and patch it. The `typescript` 7.0 package has none (its main export is `lib/version.cjs`, and `lib/tsc.js` only launches the native binary), so vue-language-plugin-zamn and the example keep TypeScript 6 while the other packages build with 7.
 - What a template plugin passes to `onError` shows as an error in the editor (severity 1) and what it passes to `onWarn` as a warning (severity 2), per `vue-compiler-dom-errors.js`. vue-tsc prints neither. A template with any errors or warnings is not updated incrementally (`updateSFCTemplate`).
 - Vue's directive comments (`@vue-generic`, `@vue-expect-error`, `@vue-skip`, `@vue-ignore`) are read from HTML comment nodes, so in zamn they must be written `//!` or `/*! */`.
 - Vue's compiler errors share `loc` objects with AST nodes, so code that moves offsets back onto the zamn source must move each position object once.
 - `getElementTagOffsets` uses end-tag offsets only when `lang === "html"`, so for zamn only the offset of a start tag's name matters.
+- It finds the start tag with `template.content.indexOf(node.tag, node.loc.start.offset)`. An implicit `div` has no tag in the source, so the search finds the next `div` anywhere after it: in `.card divider`, 3.4.0 maps the tag's hover, go to definition and element errors onto the "div" of "divider", and in `.card { div x }` onto the inner `div`. When no `div` follows, 3.4 maps the tag to nothing (3.3 used offset -1). Pug's `.foo` has the same problem; it is Vue's code, so the plugin can't fix it.
+- `@vue/language-service` runs its HTML service (tag, attribute and component completion, hover, rich component hover) only on templates whose language is `html` or `jade` (pug, through `volar-service-pug`). A zamn template gets the TypeScript-based features, compiler diagnostics and component semantic tokens, but not those. The language server's service plugins are fixed, so a third-party plugin can't add them.
+- The missing-props inlay hint (`vue.inlayHints.missingProps`, off by default) inserts ` :name=` right after the tag name, which isn't valid zamn (nor pug).
+- Directive comments are read as `node.loc.start.offset + node.loc.source.indexOf('{') + 1`, in UTF-16 from `<!--`. So `<!--` must map exactly 4 UTF-16 units before the comment's text, which is -1 for a `//!` at the start of a template: `compileForTooling`'s segments have a signed source offset for that.
+
+## How the pug plugin works, and timings (2026-12-05)
+
+- `@vue/language-plugin-pug` 3.4.0 does what vue-language-plugin-zamn does: pug-lexer and pug-parser, HTML written with a mapping per copied piece, Vue's `compileTemplate` on the HTML, then every AST position moved back. `compileSFCTemplate` must return Vue's compiler AST, so there is no route without HTML. Building that AST directly would mean re-implementing how Vue's parser reads attributes and directives, to save Vue's HTML parse (1.7 of 40 ms below).
+- Its 3.4 fixes: a class literal's value mapped to `.foo` (zamn's `.class` already was); attribute values read correctly with CRLF (zamn was fine); a self-closing element ends at the end of its start tag (zamn now ends a void or childless element after its `)`); mixin bodies type-checked where they are called. Its 3.4 index converts each position object once, as zamn's plugin already did, but it maps a position to the largest source offset of all mappings, where zamn's picks by whether the position is a start or an end.
+- Timings, same template in both languages (`Valid.vue`'s, 20 times: 460 lines, 180 elements), `compileSFCTemplate`: pug 26 ms; zamn 40 ms before and ~10 ms after `compileForTooling`. At ~30 lines both took ~3 ms. Before, 35 ms of zamn's 40 went to the WASM `lex()` and `parse()` that the plugin called; `compile()` did the same lexing and parsing in 0.5 ms.
+- What was slow was the JSON. `crates/zamn_wasm` serialized the tokens and the AST into a `serde_json::Value` tree, rewrote every byte span in the tree into UTF-16 `range` and `loc`, then printed it: ~300 KB each for `lex` and `parse` at 460 lines, ~15 ms each in WASM. Writing the JSON directly, with spans converted on the way (`crates/zamn_wasm/src/js.rs`), gives the same JSON 2–3× faster (~7 ms). Natively, half of what remains is writing the `loc` objects themselves, so going further would mean changing the API's shape. The old tree-rewriting code is kept in the tests as the reference the new serializer must match.
 
 ## `backdrop-filter` and Lightning CSS
 
@@ -332,8 +343,9 @@ The JS packages are written in TypeScript (`src/*.ts`) and built with `tsc -p .`
 
 ## The link preview and the README header (2026-11-26)
 
-- `bun run docs:og` (`docs/scripts/og-image.ts`) screenshots the homepage's hero from the docs' dev server with Playwright into `docs/public/og.jpg` (the link preview of every page, 1200x630) and `assets/readme-header.jpg` (the README's header, 1280x400, at 2x for high-density screens; feeds show the link preview at 500-600px, so it is 1x). Run it after changing the hero or the logo, and commit both images. It needs Playwright's Chromium once: `bunx playwright install chromium --only-shell`.
+- `bun run docs:og` (`docs/scripts/og-image.ts`) screenshots the homepage's hero from the docs' dev server with Playwright into `docs/public/og.jpg` (the link preview of every page, 1200x630), `assets/readme-header.jpg` (the README's header, 1280x400, at 2x for high-density screens; feeds show the link preview at 500-600px, so it is 1x) and `assets/portfolio.jpg` (a 480x270 portfolio preview). Run it after changing the hero or the logo, and commit the images. It needs Playwright's Chromium once: `bunx playwright install chromium --only-shell`.
 - The cards use the hero's own styles with everything but the heading and the logo hidden. The heading wraps by its font size and the width the logo leaves; the homepage's `text-wrap-style: balance` made "HTML without" / "the <angle brackets>" in the wide README header, so the cards wrap greedily.
 - JPEG at quality 90: the background's soft gradients made a 2x PNG near 900 KB.
+- The portfolio preview is laid out at 960x540 and shot at `deviceScaleFactor: 0.5`: below 960px VitePress stacks the hero's logo under the heading. Chromium takes a scale below 1 and writes the smaller image directly.
 - VitePress caps the hero heading at 36rem; the cards lift it, or "HTML without the" broke before "the" at 72px.
 - The README links the header by a relative path. crates.io shows the same README (`readme` in the workspace `Cargo.toml`) and rewrites relative images to `https://github.com/<repository>/raw/HEAD/<path>`, resolved from where the README sits in the repository (`crates_io_markdown`, `text_to_html`), so the image shows there once it is on the default branch.

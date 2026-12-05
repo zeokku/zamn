@@ -1,0 +1,18 @@
+main#app.page(class="md:flex gap-1.5 w-[42rem]" :class="{ active: active && items.length > 0 }")
+  // a comment in the HTML
+  //- a comment for the reader, left out of the HTML
+  Card(
+    v-for="item in items"
+    :key="item.id"
+    :title="item.name"
+    :count="1"
+    @select="pick($event)"
+    #default="{ row }"
+  )
+    span {{ row.id }} of #[b {{ items.length }}] & #[i(class="hover:underline") {{ item.name }}]
+  p(v-if="active" :class="{ on: active, 'is-new': items.length > 1 }") On
+  p(v-else).
+    Off for
+    {{ items.length }} items < 2 &amp; more
+  input(type="checkbox" v-model="active" disabled=false)
+  footer(:title="items[0]?.name" style="font-size: 12px; margin-top: 4px") raw {{ active }}

@@ -5,6 +5,7 @@
 //
 // - docs/public/og.jpg: the link preview (Open Graph, Twitter) of every page
 // - assets/readme-header.jpg: the header of the repository's README
+// - assets/portfolio.jpg: a 480x270 preview for a portfolio
 //
 //   bun run docs:og
 //
@@ -42,6 +43,18 @@ const cards: Card[] = [
     fontSize: 72,
     logoWidth: 340,
     scale: 2,
+  },
+  // 16:9 at 480x270. Laid out at 960x540 and shot at half scale: below 960px
+  // VitePress stacks the logo under the heading. Golden ratio as in og.jpg:
+  // 832px inside the padding, less the gap, is 485 and 299.
+  {
+    out: fromDocs("../assets/portfolio.jpg"),
+    width: 960,
+    height: 540,
+    padding: 64,
+    fontSize: 56,
+    logoWidth: 299,
+    scale: 0.5,
   },
 ];
 

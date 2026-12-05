@@ -119,6 +119,7 @@ Class shorthands take Tailwind-style names: `md:flex`, `w-1/2`, `px-2.5`, `[&>*]
 | `docs` | the documentation site (VitePress), with the playground, the blog and the token measurements |
 | `agents` | rules to paste into an agent's context so it writes valid zamn |
 | `skills` | a Claude Code skill for writing zamn |
+| `benchmark` | `bun run bench`: the Vue language plugin against pug's, with the results |
 | `scripts` | `release.ts`: what a release publishes, and the check that every package shares one major.minor |
 | `assets` | the logo, and `logo.ts`, which writes its sizes (gitignored) for the docs and the VS Code extension |
 | `tests/fixtures` | shared fixtures; `pug/` holds pug's own test cases, kept for the coming pug converter |
