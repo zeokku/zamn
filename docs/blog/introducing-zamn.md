@@ -1,10 +1,10 @@
 ---
-title: Introducing Zamn
+title: Introducing Zamn — ZEOKKU Aesthetic Markup Notation
 date: 2026-11-21
 description: 'A modern and fast way to write HTML: .class and #id shorthands, { } blocks instead of closing tags. Optimized for AI coding agents, with the Vue tooling to go with it.'
 ---
 
-# Introducing Zamn
+# Introducing Zamn — ZEOKKU Aesthetic Markup Notation
 
 HTML is a fine format for browsers and a tiring one for people. Half of every
 template is closing tags, and the structure you care about is buried in angle

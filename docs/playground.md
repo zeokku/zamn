@@ -10,6 +10,7 @@ layout: page
 
 Type Zamn on the left and the HTML appears on the right. The compiler runs in your
 browser, as WebAssembly. The address bar holds your template, so the link shares it.
+
 To [convert](/ecosystem/convert) HTML or Pug to Zamn, change the input setting.
 
 <ClientOnly>
