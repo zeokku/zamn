@@ -1,6 +1,6 @@
 # Introduction
 
-zamn is a static way to write HTML. A tag is its name, classes and ids are `.class` and `#id`, and an element's children go in a `{ }` block. There are no closing tags, and nothing to keep in sync.
+zamn is a modern and fast way to write HTML. A tag is its name, classes and ids are `.class` and `#id`, and an element's children go in a `{ }` block. There are no closing tags, and nothing to keep in sync.
 
 ```zamn
 article.post#intro {
@@ -27,9 +27,9 @@ article.post#intro {
 
 The HTML is shown formatted, here and throughout the docs; the compiler writes it on one line.
 
-## Static, on purpose
+## Markup, not logic
 
-A zamn template is markup. Logic, loops and composition belong to your framework: `li(v-for="item in items")`, `p(v-if="user")`, components. Attribute values are strings, as in HTML, and expressions go in bindings (`:title="t"`, `@click="go"`) or `= expr`, which writes `{{ expr }}`. Text is escaped, so `p a < b` shows `a < b`.
+A zamn template is markup only. All logic, such as loops, conditionals and composition, belongs to your framework: `li(v-for="item in items")`, `p(v-if="user")`, components. Attribute values are strings, as in HTML, and expressions go in bindings (`:title="t"`, `@click="go"`) or `= expr`, which writes `{{ expr }}`. Text is escaped, so `p a < b` shows `a < b`.
 
 Since there is nothing to run, a template compiles to the same HTML every time, in one pass, with a [source map](../reference/api#compile). Tooling can read it without executing anything: the [Vue language tools](../ecosystem/typescript), [ESLint](../ecosystem/eslint) and [Prettier](../ecosystem/prettier) all work on zamn templates.
 

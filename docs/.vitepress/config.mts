@@ -133,7 +133,7 @@ export default defineConfig({
   // For meta tags and link previews, which show about 125 characters: shorter
   // than the homepage's tagline.
   description:
-    "A new, modern replacement for HTML. Easy to read, quick to write, and with AI coding agent support for code generation.",
+    "A modern and fast way to write HTML: .class and #id shorthands, { } instead of closing tags, and support for AI coding agents.",
   base: "/zamn/",
   cleanUrls: true,
   srcExclude: ["README.md", "data/**", "parts/**"],
@@ -221,7 +221,21 @@ export default defineConfig({
   },
 
   vite: {
-    plugins: [llmstxt({ domain: "https://zeokku.github.io", ignoreFiles: ["blog/index.md", "parts/**"] }), downloadsPlugin()],
+    plugins: [
+      llmstxt({
+        domain: "https://zeokku.github.io",
+        ignoreFiles: ["blog/index.md", "parts/**"],
+        // Otherwise llms.txt copies the homepage hero as it is, HTML tags
+        // included.
+        customTemplateVariables: {
+          title: "zamn",
+          description: "HTML without the angle brackets",
+          details:
+            "A modern and fast way to write HTML: `.class` and `#id` shorthands, `{ }` blocks instead of closing tags. Easy to read, quick to write, and with AI coding agent support for code generation.",
+        },
+      }),
+      downloadsPlugin(),
+    ],
     server: { fs: { allow: [fromRoot("")] } },
     build: { cssTarget },
   },

@@ -1,7 +1,7 @@
 {
   "name": "zamn",
   "version": "1.1.0",
-  "description": "A static way to write HTML with { } blocks. Lexer, parser and compiler with source maps.",
+  "description": "A modern and fast way to write HTML: .class and #id shorthands, { } blocks instead of closing tags. Lexer, parser and compiler with source maps.",
   "license": "MIT",
   "repository": {
     "type": "git",

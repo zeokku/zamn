@@ -2,7 +2,7 @@
 
 [Documentation](https://zeokku.github.io/zamn/) · [Playground](https://zeokku.github.io/zamn/playground)
 
-A new, modern and fast way to write HTML with `{ }` blocks instead of closing tags. Easy to read, quick to write, and with AI coding agent support for code generation.
+A modern and fast way to write HTML: `.class` and `#id` shorthands, `{ }` blocks instead of closing tags. Easy to read, quick to write, and with AI coding agent support for code generation.
 
 ```
 div {

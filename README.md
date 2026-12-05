@@ -2,9 +2,9 @@
 
 # zamn
 
-A new, modern and fast way to write HTML with `{ }` blocks instead of closing tags. Easy to read, quick to write, and with AI coding agent support for code generation.
+A modern and fast way to write HTML: `.class` and `#id` shorthands, `{ }` blocks instead of closing tags. Easy to read, quick to write, and with AI coding agent support for code generation.
 
-Tags, `.class`, `#id` and `(attributes)` on one line, and children in braces. A template is static markup, with logic, loops and composition left to your framework, and a single file that compiles to one HTML string, with a source map. The syntax for tags, classes and attributes was inspired by [pug](https://pugjs.org)'s.
+A template is markup only: all logic, such as loops, conditionals and composition, is left to your framework. Each template is one file that compiles to one HTML string, with a source map. The syntax for tags, classes and attributes was inspired by [pug](https://pugjs.org)'s.
 
 ```
 div {
@@ -84,7 +84,7 @@ script
 
 **Comments.** `// note` and `/* ... */` are left out of the HTML; `//! note` and `/*! ... */` are written as HTML comments. Block comments may span lines, and go wherever a statement can start.
 
-**Attributes** are quoted strings, or unquoted as HTML allows them (`href=/docs/`; a `,` or `)` ends the value). `true` or no value makes a boolean attribute, always written terse (`disabled`); `false`, `null` and `undefined` drop it. A binding takes a value in brackets without quotes (`:class={ active: on }`). `style={...}` is written as CSS, with camelCase keys turned into kebab-case and unquoted values. `!=` skips escaping a value. Vue-style names work: `:to`, `@click`, `#slot`, `v-model.trim`.
+**Attributes** go in `( )`, which may span lines, as may a quoted value. They are quoted strings, or unquoted as HTML allows them (`href=/docs/`; a `,` or `)` ends the value). `true` or no value makes a boolean attribute, always written terse (`disabled`); `false`, `null` and `undefined` drop it. A binding takes a value in brackets without quotes (`:class={ active: on }`). `style={...}` is written as CSS, with camelCase keys turned into kebab-case and unquoted values. `!=` skips escaping a value. Vue-style names work: `:to`, `@click`, `#slot`, `v-model.trim`.
 
 ```
 .w-1/2.md:flex.hover:bg-sky-700(style={fontSize: 12px, color: rgb(0, 0, 0)}) {

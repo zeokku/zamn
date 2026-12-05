@@ -357,3 +357,24 @@ The JS packages are written in TypeScript (`src/*.ts`) and built with `tsc -p .`
 
 - A bare `bun test` at the root finds every `*.test.*` / `*.spec.*` file outside `node_modules`, including the 27 failing ones of the gitignored pug clone in `/pug/`. `bunfig.toml` keeps them out with `[test] pathIgnorePatterns = ["pug/**"]` (Bun 1.4.2). Bun's docs don't say what the patterns are matched against: `pug/**` matches from the project root, and Bun skips the directory without scanning it. A `--path-ignore-patterns` flag replaces the bunfig value instead of adding to it.
 - With it, `bun test` runs the 14 test files of the packages, docs and scripts (287 tests). `bun run test` still runs the cargo tests too.
+
+## The narrative and where it lives (2026-12-05)
+
+The headline is "HTML without the angle brackets". The narrative: "A modern and fast way to write HTML: `.class` and `#id` shorthands, `{ }` blocks instead of closing tags. Easy to read, quick to write, and with AI coding agent support for code generation." It names the shorthands, not `{ }` alone; it doesn't pitch zamn as "static", and doesn't call it cheaper for agents (a measured chat costs about 6% more than in HTML). To change it, edit every place below.
+
+Word for word:
+
+- `README.md`, the first line under the heading. crates.io shows this README for every crate (`readme` in the workspace `Cargo.toml`).
+- `packages/zamn/README.md`, the first line under the links: the npm page.
+- `docs/index.md`, the hero's `tagline`, with `<code>` for the code. It is quoted YAML: unquoted, "HTML: " reads as a nested key and fails the build.
+- `docs/.vitepress/config.mts`, `customTemplateVariables.details` of `llmstxt`, in Markdown: the top of `llms.txt`. Without it, the plugin copies the hero's name, headline and tagline with their HTML tags.
+
+Cut or worked into a sentence:
+
+- `docs/.vitepress/config.mts`, `description`: the meta and link preview description of every page without its own. About 125 characters, which link previews show.
+- `packages/zamn/package.json` and `crates/zamn/Cargo.toml`, `description`: npm and crates.io search. The other packages and crates describe what they do, not zamn.
+- `docs/guide/introduction.md`, the first line.
+- `docs/blog/introducing-zamn.md`, `description` and the first paragraph. The `description` is quoted YAML: unquoted, ` #id` starts a comment and cuts it short without an error.
+- `skills/zamn/SKILL.md`, `description`, which also decides when Claude loads the skill; the docs' skill page and its download show the file. Quoted YAML, for the same "HTML: " reason as the tagline.
+
+The headline is also the hero's `text` and the homepage `title` in `docs/index.md`, `ogImageAlt` in `docs/.vitepress/config.mts`, `description` of `llmstxt`, the alt text of the header image in `README.md`, and the images `bun run docs:og` writes from the hero (the link preview and the README header): rerun it after changing the headline. The repository's About on GitHub is set on GitHub.

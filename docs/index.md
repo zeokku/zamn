@@ -8,7 +8,7 @@ titleTemplate: false
 hero:
   name: ".zamn"
   text: 'HTML without the <span class="angle"><span class="punct bracket">&lt;</span>angle brackets<span class="punct bracket">&gt;</span></span>'
-  tagline: A new, modern and fast way to write HTML with <code>{ }</code> blocks instead of closing tags. Easy to read, quick to write, and with AI coding agent support for code generation.
+  tagline: 'A modern and fast way to write HTML: <code>.class</code> and <code>#id</code> shorthands, <code>{ }</code> blocks instead of closing tags. Easy to read, quick to write, and with AI coding agent support for code generation.'
   actions:
     - theme: brand
       text: Get started
