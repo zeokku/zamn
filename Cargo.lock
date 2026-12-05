@@ -303,6 +303,7 @@ dependencies = [
 name = "zamn_codegen"
 version = "1.0.1"
 dependencies = [
+ "serde",
  "serde_json",
  "zamn_lexer",
  "zamn_parser",

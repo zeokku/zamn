@@ -1,84 +1,66 @@
 //! The JSON API, independent of wasm-bindgen so it can be tested natively.
 
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
-use zamn::lexer::{Diagnostic, LineIndex, Span};
+use zamn::codegen::tooling::Segment;
+use zamn::lexer::{Diagnostic, Token};
 use zamn::CompileOptions;
 
-fn located(index: &LineIndex<'_>, span: Span) -> Value {
-    json!({ "range": index.range(span), "loc": index.loc(span) })
-}
+use crate::js::{Js, Root, Source};
 
-fn as_span(v: &Value) -> Option<Span> {
-    let o = v.as_object()?;
-    Some(Span {
-        start: o.get("start")?.as_u64()? as u32,
-        end: o.get("end")?.as_u64()? as u32,
-    })
-}
-
-/// Rewrite byte spans into what JS tooling expects: `span` becomes `range`
-/// (UTF-16 offsets) and `loc` on the node itself; `fooSpan` becomes
-/// `{ range, loc }`.
-fn convert_spans(v: &mut Value, index: &LineIndex<'_>) {
-    match v {
-        Value::Array(items) => items.iter_mut().for_each(|x| convert_spans(x, index)),
-        Value::Object(o) => {
-            if let Some(span) = o.get("span").and_then(as_span) {
-                o.remove("span");
-                o.insert("range".into(), json!(index.range(span)));
-                o.insert("loc".into(), json!(index.loc(span)));
-            }
-            for (key, value) in o.iter_mut() {
-                match as_span(value) {
-                    Some(span) if key.ends_with("Span") => *value = located(index, span),
-                    _ => convert_spans(value, index),
-                }
-            }
-        }
-        _ => {}
-    }
-}
-
-fn diagnostics(list: Vec<Diagnostic>, index: &LineIndex<'_>) -> Value {
-    let mut v = serde_json::to_value(list).unwrap();
-    convert_spans(&mut v, index);
-    v
-}
-
-pub fn lex(source: &str) -> Value {
-    let index = LineIndex::new(source);
+/// `{ tokens, diagnostics }`
+pub fn lex(source: &str) -> String {
+    let src = Source::new(source);
     let result = zamn::lexer::lex(source);
-    let tokens: Vec<Value> = result
-        .tokens
-        .iter()
-        .map(|t| {
-            json!({
-                "type": t.kind,
-                "value": t.span.slice(source),
-                "range": index.range(t.span),
-                "loc": index.loc(t.span),
-            })
-        })
-        .collect();
-    json!({ "tokens": tokens, "diagnostics": diagnostics(result.diagnostics, &index) })
+    json_string(&Lexed {
+        tokens: src.js(result.tokens.as_slice()),
+        diagnostics: src.js(result.diagnostics.as_slice()),
+    })
 }
 
-pub fn parse(source: &str) -> Value {
-    let index = LineIndex::new(source);
+/// `{ ast, diagnostics }`
+pub fn parse(source: &str) -> String {
+    let src = Source::new(source);
     let result = zamn::parser::parse(source);
-    let mut nodes = serde_json::to_value(&result.ast.nodes).unwrap();
-    convert_spans(&mut nodes, &index);
-    let whole = Span::new(0, source.len());
-    json!({
-        "ast": {
-            "type": "Root",
-            "nodes": nodes,
-            "range": index.range(whole),
-            "loc": index.loc(whole),
-        },
-        "diagnostics": diagnostics(result.diagnostics, &index),
+    let root = Root(&result.ast.nodes);
+    json_string(&Parsed {
+        ast: src.js(&root),
+        diagnostics: src.js(result.diagnostics.as_slice()),
     })
+}
+
+/// `{ html, segments, diagnostics }`
+pub fn compile_for_tooling(source: &str) -> String {
+    let src = Source::new(source);
+    let out = zamn::compile_for_tooling(source);
+    json_string(&ForTooling {
+        html: &out.html,
+        segments: &out.segments,
+        diagnostics: src.js(out.diagnostics.as_slice()),
+    })
+}
+
+#[derive(Serialize)]
+struct ForTooling<'a> {
+    html: &'a str,
+    segments: &'a [Segment],
+    diagnostics: Js<'a, [Diagnostic]>,
+}
+
+#[derive(Serialize)]
+struct Lexed<'a> {
+    tokens: Js<'a, [Token]>,
+    diagnostics: Js<'a, [Diagnostic]>,
+}
+
+#[derive(Serialize)]
+struct Parsed<'a> {
+    ast: Js<'a, Root<'a>>,
+    diagnostics: Js<'a, [Diagnostic]>,
+}
+
+fn json_string(value: &impl Serialize) -> String {
+    serde_json::to_string(value).expect("the JSON API only writes strings, numbers and maps")
 }
 
 #[derive(Deserialize, Default)]
@@ -119,7 +101,141 @@ pub fn compile(source: &str, options: &str) -> Value {
 
 #[cfg(test)]
 mod tests {
-    use super::*;
+    use super::compile;
+    use serde_json::{json, Value};
+    use std::path::Path;
+    use zamn::lexer::{LineIndex, Span};
+
+    fn lex(source: &str) -> Value {
+        serde_json::from_str(&super::lex(source)).unwrap()
+    }
+
+    fn parse(source: &str) -> Value {
+        serde_json::from_str(&super::parse(source)).unwrap()
+    }
+
+    /// How `lex` and `parse` used to build their JSON: serialize the Rust
+    /// values, then rewrite every span in the resulting tree. Slow, but
+    /// generic, so it is kept as the reference the serializer must match.
+    mod oracle {
+        use serde_json::{json, Value};
+        use zamn::lexer::{Diagnostic, LineIndex, Span};
+
+        pub fn located(index: &LineIndex<'_>, span: Span) -> Value {
+            json!({ "range": index.range(span), "loc": index.loc(span) })
+        }
+
+        fn as_span(v: &Value) -> Option<Span> {
+            let o = v.as_object()?;
+            Some(Span {
+                start: o.get("start")?.as_u64()? as u32,
+                end: o.get("end")?.as_u64()? as u32,
+            })
+        }
+
+        fn convert_spans(v: &mut Value, index: &LineIndex<'_>) {
+            match v {
+                Value::Array(items) => items.iter_mut().for_each(|x| convert_spans(x, index)),
+                Value::Object(o) => {
+                    if let Some(span) = o.get("span").and_then(as_span) {
+                        o.remove("span");
+                        o.insert("range".into(), json!(index.range(span)));
+                        o.insert("loc".into(), json!(index.loc(span)));
+                    }
+                    for (key, value) in o.iter_mut() {
+                        match as_span(value) {
+                            Some(span) if key.ends_with("Span") => *value = located(index, span),
+                            _ => convert_spans(value, index),
+                        }
+                    }
+                }
+                _ => {}
+            }
+        }
+
+        fn diagnostics(list: Vec<Diagnostic>, index: &LineIndex<'_>) -> Value {
+            let mut v = serde_json::to_value(list).unwrap();
+            convert_spans(&mut v, index);
+            v
+        }
+
+        pub fn lex(source: &str) -> Value {
+            let index = LineIndex::new(source);
+            let result = zamn::lexer::lex(source);
+            let tokens: Vec<Value> = result
+                .tokens
+                .iter()
+                .map(|t| {
+                    json!({
+                        "type": t.kind,
+                        "value": t.span.slice(source),
+                        "range": index.range(t.span),
+                        "loc": index.loc(t.span),
+                    })
+                })
+                .collect();
+            json!({ "tokens": tokens, "diagnostics": diagnostics(result.diagnostics, &index) })
+        }
+
+        pub fn parse(source: &str) -> Value {
+            let index = LineIndex::new(source);
+            let result = zamn::parser::parse(source);
+            let mut nodes = serde_json::to_value(&result.ast.nodes).unwrap();
+            convert_spans(&mut nodes, &index);
+            let whole = Span::new(0, source.len());
+            json!({
+                "ast": {
+                    "type": "Root",
+                    "nodes": nodes,
+                    "range": index.range(whole),
+                    "loc": index.loc(whole),
+                },
+                "diagnostics": diagnostics(result.diagnostics, &index),
+            })
+        }
+    }
+
+    /// Every template in the repository's fixtures and token corpus, and
+    /// sources with non-ASCII text, CRLF line ends and errors.
+    fn templates() -> Vec<(String, String)> {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let mut found = Vec::new();
+        let mut dirs = vec![root.join("tests/fixtures"), root.join("docs/token-corpus")];
+        while let Some(dir) = dirs.pop() {
+            for entry in std::fs::read_dir(&dir).unwrap() {
+                let path = entry.unwrap().path();
+                if path.is_dir() {
+                    dirs.push(path);
+                } else if path.extension().is_some_and(|e| e == "zamn") {
+                    let source = std::fs::read_to_string(&path).unwrap();
+                    found.push((path.display().to_string(), source));
+                }
+            }
+        }
+        assert!(
+            found.len() >= 30,
+            "fixtures not found under {}",
+            root.display()
+        );
+        for source in [
+            ALL_SYNTAX,
+            "p(title=\"😀 é\") 😀 #{b é} {{ x }}\r\n.a 日本",
+            "p {\n  a(href=\"x\n  #{b",
+            "div {\r\n  p x\r\n}\r\n",
+            "",
+        ] {
+            found.push((format!("{source:?}"), source.to_owned()));
+        }
+        found
+    }
+
+    #[test]
+    fn json_matches_the_span_rewriting_tree() {
+        for (name, source) in templates() {
+            assert_eq!(lex(&source), oracle::lex(&source), "lex: {name}");
+            assert_eq!(parse(&source), oracle::parse(&source), "parse: {name}");
+        }
+    }
 
     #[test]
     fn spans_become_utf16_ranges() {
@@ -144,7 +260,7 @@ mod tests {
         let b = source.find('b').unwrap();
         let c = source.find('c').unwrap();
         assert_eq!(
-            located(&index, Span::new(b, c)),
+            oracle::located(&index, Span::new(b, c)),
             json!({
                 "range": [4, 6],
                 "loc": {
@@ -170,6 +286,27 @@ mod tests {
                     "end": { "line": 1, "column": 1, "offset": 1 },
                 },
             })
+        );
+    }
+
+    #[test]
+    fn compile_for_tooling_gives_html_segments_and_located_diagnostics() {
+        let v: Value = serde_json::from_str(&super::compile_for_tooling("p {\n  b 😀 x")).unwrap();
+        assert_eq!(v["html"], "<p><b>😀 x</b></p>");
+        // `😀 x` is 4 UTF-16 units at 8, in the HTML at 6.
+        assert!(
+            v["segments"]
+                .as_array()
+                .unwrap()
+                .contains(&json!([6, 8, 4])),
+            "{v}"
+        );
+        let d = &v["diagnostics"][0];
+        assert_eq!(d["code"], "UNCLOSED_BRACE");
+        assert_eq!(d["range"], json!([2, 3]));
+        assert_eq!(
+            d["loc"]["start"],
+            json!({ "line": 1, "column": 2, "offset": 2 })
         );
     }
 

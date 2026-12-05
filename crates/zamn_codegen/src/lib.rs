@@ -2,6 +2,7 @@
 //! HTML5: void elements are written `<img>`, boolean attributes `disabled`.
 
 pub mod sourcemap;
+pub mod tooling;
 
 use zamn_lexer::Diagnostic;
 use zamn_parser::ast::*;
@@ -51,7 +52,7 @@ pub fn generate(nodes: &[Node], options: &Options) -> Output {
     }
 }
 
-const VOID: &[&str] = &[
+pub(crate) const VOID: &[&str] = &[
     "area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source",
     "track", "wbr",
 ];
@@ -79,20 +80,44 @@ fn escape_into(out: &mut String, s: &str) {
 /// (`&name;`, `&#123;`, `&#x1F;`), which passes through. The check is on the
 /// pattern alone: a browser shows an unknown `&foo;` as it is anyway.
 fn escape_text(out: &mut String, s: &str) {
-    let bytes = s.as_bytes();
     let mut written = 0;
-    for (i, &b) in bytes.iter().enumerate() {
-        let entity = match b {
-            b'<' => "&lt;",
-            b'>' => "&gt;",
-            b'&' if !is_char_ref(&bytes[i + 1..]) => "&amp;",
-            _ => continue,
-        };
+    for (i, entity) in text_entities(s) {
         out.push_str(&s[written..i]);
         out.push_str(entity);
         written = i + 1;
     }
     out.push_str(&s[written..]);
+}
+
+/// The characters of text that are escaped, as `(byte offset, entity)`.
+pub(crate) fn text_entities(s: &str) -> impl Iterator<Item = (usize, &'static str)> + '_ {
+    let bytes = s.as_bytes();
+    bytes.iter().enumerate().filter_map(|(i, &b)| match b {
+        b'<' => Some((i, "&lt;")),
+        b'>' => Some((i, "&gt;")),
+        b'&' if !is_char_ref(&bytes[i + 1..]) => Some((i, "&amp;")),
+        _ => None,
+    })
+}
+
+/// The error for a void element written with content, which HTML can't hold.
+pub(crate) fn void_content_error(el: &Element) -> Option<Diagnostic> {
+    let has_content = el.children.iter().any(|c| match c {
+        Node::Text(t) => !t.value.trim().is_empty(),
+        Node::Comment(c) => c.buffered,
+        _ => true,
+    });
+    has_content.then(|| {
+        Diagnostic::new(
+            "SELF_CLOSING_CONTENT",
+            format!(
+                "`{0}` is a void element: <{0}> has no content and no closing tag",
+                el.name
+            ),
+            el.name_span.unwrap_or(el.span),
+        )
+        .with_hint("put the content after the element, not inside it")
+    })
 }
 
 /// Whether `rest` (what follows a `&`) completes a character reference:
@@ -193,25 +218,7 @@ impl Generator<'_> {
         self.attrs(&el.attrs);
         self.out.push('>');
         if VOID.contains(&el.name.as_str()) {
-            let has_content = el.children.iter().any(|c| match c {
-                Node::Text(t) => !t.value.trim().is_empty(),
-                Node::Comment(c) => c.buffered,
-                _ => true,
-            });
-            if has_content {
-                let span = el.name_span.unwrap_or(el.span);
-                self.diags.push(
-                    Diagnostic::new(
-                        "SELF_CLOSING_CONTENT",
-                        format!(
-                            "`{0}` is a void element: <{0}> has no content and no closing tag",
-                            el.name
-                        ),
-                        span,
-                    )
-                    .with_hint("put the content after the element, not inside it"),
-                );
-            }
+            self.diags.extend(void_content_error(el));
             return;
         }
         let raw_text = std::mem::replace(&mut self.raw_text, is_raw_text(&el.name));
@@ -310,6 +317,7 @@ mod tests {
             children,
             braced: false,
             raw: false,
+            close_span: None,
             span: span(0, 0),
         })
     }
@@ -546,6 +554,7 @@ mod tests {
             ],
             braced: false,
             raw: false,
+            close_span: None,
             span: span(0, 15),
         })];
         let out = generate(&nodes, &Options::default());

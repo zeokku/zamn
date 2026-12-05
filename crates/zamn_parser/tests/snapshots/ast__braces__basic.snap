@@ -58,6 +58,7 @@ expression: json
               ],
               "braced": false,
               "raw": false,
+              "closeSpan": null,
               "span": {
                 "start": 27,
                 "end": 38
@@ -74,6 +75,10 @@ expression: json
               "children": [],
               "braced": true,
               "raw": false,
+              "closeSpan": {
+                "start": 46,
+                "end": 47
+              },
               "span": {
                 "start": 43,
                 "end": 47
@@ -82,6 +87,10 @@ expression: json
           ],
           "braced": true,
           "raw": false,
+          "closeSpan": {
+            "start": 50,
+            "end": 51
+          },
           "span": {
             "start": 8,
             "end": 51
@@ -90,6 +99,10 @@ expression: json
       ],
       "braced": true,
       "raw": false,
+      "closeSpan": {
+        "start": 52,
+        "end": 53
+      },
       "span": {
         "start": 0,
         "end": 53

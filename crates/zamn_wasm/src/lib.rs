@@ -2,19 +2,26 @@
 //! `zamn` npm package wraps them in a typed API.
 
 mod api;
+mod js;
 
 use wasm_bindgen::prelude::*;
 
 /// `{ tokens, diagnostics }`
 #[wasm_bindgen]
 pub fn lex(source: &str) -> String {
-    api::lex(source).to_string()
+    api::lex(source)
 }
 
 /// `{ ast, diagnostics }`
 #[wasm_bindgen]
 pub fn parse(source: &str) -> String {
-    api::parse(source).to_string()
+    api::parse(source)
+}
+
+/// `{ html, segments, diagnostics }`
+#[wasm_bindgen(js_name = compileForTooling)]
+pub fn compile_for_tooling(source: &str) -> String {
+    api::compile_for_tooling(source)
 }
 
 /// `{ code, map, diagnostics }`

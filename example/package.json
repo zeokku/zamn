@@ -31,7 +31,7 @@
     "vite": "^8.2.2",
     "vue-eslint-parser": "^10.4.1",
     "vue-language-plugin-zamn": "workspace:*",
-    "vue-tsc": "^3.3.11",
+    "vue-tsc": "^3.4.0",
     "zamn": "workspace:*"
   },
   "engines": {

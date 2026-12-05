@@ -50,11 +50,13 @@ and Node 22.12 or later.
 
 ## How it works
 
-The template is turned into HTML that Vue's compiler parses, and every position in the result is moved back onto the zamn source. That HTML is built from [`parse`](../reference/api#parse), not from `compile`, so a template with errors is still checked wherever it can be read, and expressions keep their exact positions. zamn's own errors are reported as template errors, and its warnings as warnings.
+The template is turned into HTML that Vue's compiler parses, and every position in the result is moved back onto the zamn source. That HTML comes from [`compileForTooling`](../reference/api#compilefortooling), not from `compile`, so a template with errors is still checked wherever it can be read, and expressions keep their exact positions. zamn's own errors are reported as template errors, and its warnings as warnings.
 
 ## Limits
 
 - An implicit `div` (`.card`, `#app`) has no tag name to point at. Its classes and
-  ids map to where they are written.
+  ids map to where they are written. Vue's language tools look for its tag in the
+  text after it, so a later `div` (or "div" in text such as "divider") may get its
+  hover.
 - In an attribute value written with string escapes (`title="it\'s"`), positions
   are only exact at the start of the value.

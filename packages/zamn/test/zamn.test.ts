@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import { originalPositionFor, TraceMap } from "@jridgewell/trace-mapping";
-import { compile, lex, parse, ZamnError, type CompileResult } from "zamn";
+import { compile, compileForTooling, lex, parse, ZamnError, type CompileResult } from "zamn";
 import { zamn } from "../../../tests/zamn.ts";
 
 test("compiles the brace example", () => {
@@ -199,4 +199,31 @@ test("source map points at tags, attributes, text and expressions", () => {
   // Columns are UTF-16: the emoji before `#{b` counts as two.
   expect(at("<b>")).toEqual({ source: "a.zamn", line: 2, column: 46 });
   expect(at("msg")).toEqual({ source: "a.zamn", line: 3, column: 5 });
+});
+
+test("compileForTooling maps the HTML back to the template, in UTF-16", () => {
+  const source = 'p(:title="say(\'😀\')") 😀 {{ x }}\nimg.a';
+  const { html, segments, diagnostics } = compileForTooling(source);
+  expect(diagnostics).toEqual([]);
+  expect(html).toBe(`<p :title="say('😀')">😀 {{ x }}</p><img class="a">`);
+  for (const [generated, from, length] of segments) {
+    // Quotes may differ; everything else copied is the same text.
+    const [a, b] = [html.slice(generated, generated + length), source.slice(from, from + length)];
+    if (a !== b) expect([a, b].every((q) => q.length === 1 && "\"'`".includes(q))).toBe(true);
+  }
+  const at = (text: string) => segments.find(([g, , l]) => l > 0 && html.slice(g, g + l) === text)!;
+  expect(at("say('😀')")[1]).toBe(source.indexOf("say"));
+  expect(at("😀 ")[1]).toBe(source.indexOf("😀 {{"));
+  expect(at("{{ x }}")[1]).toBe(source.indexOf("{{"));
+});
+
+test("compileForTooling never throws, and reports what compile reports", () => {
+  const source = "p {\n  input hi\n  b= x";
+  expect(() => compile(source)).toThrow(ZamnError);
+  const { html, diagnostics } = compileForTooling(source);
+  expect(html).toBe("<p><input><b>{{ x }}</b></p>");
+  expect(diagnostics.map((d) => [d.code, source.slice(...d.range)])).toEqual([
+    ["UNCLOSED_BRACE", "{"],
+    ["SELF_CLOSING_CONTENT", "input"],
+  ]);
 });

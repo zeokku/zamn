@@ -45,7 +45,7 @@ template; compiling it in your build is up to the bundler.
 
 The template is turned into HTML, Vue's compiler parses that, and every offset
 in the result is moved back onto the zamn source. The HTML is not what
-`compile()` produces: it is built from `parse()`, so a template with errors
+`compile()` produces but what `compileForTooling()` does: a template with errors
 still gets checked where it can be read, and source text is copied without
 changing its length so positions inside expressions stay exact.
 
@@ -56,6 +56,8 @@ Vue's directive comments, such as `@vue-generic {T}` or `@vue-expect-error`, mus
 ## Limits
 
 - An implicit `div` (`.card`, `#app`) has no tag name to point at. Its classes
-  and ids map to where they are written.
+  and ids map to where they are written. Vue's language tools look for its tag
+  in the text after it, so a later `div` (or "div" in text such as "divider")
+  may get its hover.
 - In an attribute value written with string escapes (`title="it\'s"`),
   positions are only exact at the start of the value.

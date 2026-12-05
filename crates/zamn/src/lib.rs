@@ -142,6 +142,32 @@ pub fn compile_vue(sfc: &str, options: &CompileOptions) -> Option<Compiled> {
     })
 }
 
+/// HTML for language tooling, with an exact map back to the template.
+pub struct Tooling {
+    pub html: String,
+    /// UTF-16 offsets, ordered by HTML position.
+    pub segments: Vec<zamn_codegen::tooling::Segment>,
+    /// Errors and warnings in source order, as `compile` reports them.
+    pub diagnostics: Vec<Diagnostic>,
+}
+
+/// The HTML that language tooling, such as Vue's, reads for a template:
+/// output for a template with errors too, expressions and attribute values
+/// as written, and a segment for every piece of copied source. Not for a
+/// browser: see [`zamn_codegen::tooling`].
+pub fn compile_for_tooling(source: &str) -> Tooling {
+    let parsed = zamn_parser::parse(source);
+    let output = zamn_codegen::tooling::generate(source, &parsed.ast.nodes);
+    let mut diagnostics = parsed.diagnostics;
+    diagnostics.extend(output.diagnostics);
+    diagnostics.sort_by_key(|d| d.span.start);
+    Tooling {
+        html: output.html,
+        segments: output.segments,
+        diagnostics,
+    }
+}
+
 /// The HTML, the source map, and every diagnostic in source order.
 fn generate(source: &str, options: &CompileOptions) -> (String, Option<String>, Vec<Diagnostic>) {
     let parsed = zamn_parser::parse(source);

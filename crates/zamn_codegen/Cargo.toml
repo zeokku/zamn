@@ -9,6 +9,7 @@ homepage.workspace = true
 readme.workspace = true
 
 [dependencies]
+serde.workspace = true
 serde_json.workspace = true
 zamn_lexer.workspace = true
 zamn_parser.workspace = true

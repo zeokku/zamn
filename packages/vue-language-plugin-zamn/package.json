@@ -36,9 +36,9 @@
     "@vue/language-core": "^3.3.0"
   },
   "devDependencies": {
-    "@vue/language-core": "^3.3.0",
+    "@vue/language-core": "^3.4.0",
     "typescript": "~6.0.3",
     "vue": "^3.5.0",
-    "vue-tsc": "^3.3.0"
+    "vue-tsc": "^3.4.0"
   }
 }

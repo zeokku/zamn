@@ -1,12 +1,13 @@
 // Vue language tools (Volar) plugin for `<template lang="zamn">`.
 //
-// The template is turned into HTML, Vue's own compiler parses that, and every
-// offset in the resulting AST is moved back onto the zamn source. From there
-// on Vue treats the template like any other: type checking, completion,
-// navigation and renaming all work on the zamn text.
+// The template is turned into HTML by zamn's `compileForTooling`, Vue's own
+// compiler parses that, and every offset in the resulting AST is moved back
+// onto the zamn source. From there on Vue treats the template like any other:
+// type checking, completion, navigation and renaming all work on the zamn
+// text.
 import type { VueLanguagePlugin, VueLanguagePluginReturn } from "@vue/language-core";
-import type { Diagnostic } from "zamn";
-import { toHtml, toSourceOffset } from "./html.js";
+import { compileForTooling, type Diagnostic } from "zamn";
+import { toSourceOffset } from "./segments.js";
 
 // Vue's compiler types come from @vue/compiler-dom, which is a dependency of
 // @vue/language-core rather than of this package, so they are taken from the
@@ -62,7 +63,7 @@ const plugin: VueLanguagePlugin = ({ modules }) => {
 
     compileSFCTemplate(lang, template, options) {
       if (lang !== LANG) return;
-      const { html, segments, diagnostics } = toHtml(template);
+      const { html, segments, diagnostics } = compileForTooling(template);
 
       // Vue's language service shows what reaches `onError` as errors and
       // what reaches `onWarn` as warnings.

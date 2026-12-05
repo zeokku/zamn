@@ -7,6 +7,7 @@ import type {
   Root,
   SourceMap,
   Token,
+  ToolingResult,
   WasmModule,
 } from "./types.js";
 
@@ -37,6 +38,11 @@ export interface Api {
   parse(source: string): { ast: Root; diagnostics: Diagnostic[] };
   /** Throws a `ZamnError` if the template has errors; warnings are returned. */
   compile(source: string, options?: CompileOptions): CompileResult;
+  /**
+   * HTML for language tooling, such as Vue's language tools, mapped exactly
+   * back to the template. Never throws; problems are returned as diagnostics.
+   */
+  compileForTooling(source: string): ToolingResult;
 }
 
 export function makeApi(wasm: WasmModule): Api {
@@ -58,6 +64,10 @@ export function makeApi(wasm: WasmModule): Api {
         throw new ZamnError([...errors, ...warnings]);
       }
       return { code: result.code, map: result.map, warnings: result.diagnostics };
+    },
+
+    compileForTooling(source) {
+      return JSON.parse(wasm.compileForTooling(source));
     },
   };
 }

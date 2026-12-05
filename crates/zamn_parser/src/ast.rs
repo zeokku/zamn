@@ -44,6 +44,10 @@ pub struct Element {
     /// `script` or `style` with raw content ended by `/script` or `/style`.
     /// Its children are `Text` nodes, one per line run, never escaped.
     pub raw: bool,
+    /// What closes the element: the `}` of its `{ }`, the `/script` or
+    /// `/style` line that ends its raw content, or else the `}` of the `#{ }`
+    /// it is written in, which lies after `span`. `None` if nothing does.
+    pub close_span: Option<Span>,
     pub span: Span,
 }
 

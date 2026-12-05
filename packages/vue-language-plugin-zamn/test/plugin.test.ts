@@ -69,3 +69,16 @@ test("the AST Vue gets points into the zamn source", async () => {
   expect(source.slice(footer.loc.start.offset, footer.loc.end.offset)).toStartWith("footer(");
   expect(source.slice(footer.loc.start.offset, footer.loc.end.offset)).toEndWith("{{ active }}");
 });
+
+test("attributes and elements without children end where they are written", () => {
+  const source = 'input(:value="a" hidden=false)\np(title="t")';
+  const { result } = compile(source);
+  const [input, p] = [...core.forEachElementNode(result!.ast)];
+  const written = (loc: { start: { offset: number }; end: { offset: number } }) =>
+    source.slice(loc.start.offset, loc.end.offset);
+  // The attribute ends with its closing quote, the elements with their `)`.
+  expect(written(input!.props[0]!.loc)).toBe(':value="a"');
+  expect(written(input!.loc)).toBe('input(:value="a" hidden=false)');
+  expect(written(p!.props[0]!.loc)).toBe('title="t"');
+  expect(written(p!.loc)).toBe('p(title="t")');
+});

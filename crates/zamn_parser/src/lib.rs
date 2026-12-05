@@ -217,10 +217,14 @@ impl<'a> Parser<'a> {
                 InterpStart => {
                     flush(&mut text, out);
                     self.next();
+                    let at = out.len();
                     if self.peek() != InterpEnd {
                         self.statement(out);
                     }
-                    self.accept(InterpEnd);
+                    let end = self.accept(InterpEnd);
+                    if let (Some(end), Some(Node::Element(el))) = (end, out.get_mut(at)) {
+                        el.close_span.get_or_insert(end.span);
+                    }
                 }
                 _ => break,
             }
@@ -237,6 +241,7 @@ impl<'a> Parser<'a> {
             children: Vec::new(),
             braced: false,
             raw: false,
+            close_span: None,
             span: Span::default(),
         };
         if let Some(t) = self.accept(Tag) {
@@ -297,14 +302,14 @@ impl<'a> Parser<'a> {
                 self.next();
                 el.braced = true;
                 self.items(&mut el.children);
-                self.accept(BraceClose);
+                el.close_span = self.accept(BraceClose).map(|t| t.span);
             }
             Text | Mustache | InterpStart => self.inline(&mut el.children),
             RawStart => {
                 self.next();
                 el.raw = true;
                 self.inline(&mut el.children);
-                self.accept(RawEnd);
+                el.close_span = self.accept(RawEnd).map(|t| t.span);
             }
             _ => {}
         }
@@ -648,6 +653,32 @@ mod tests {
         assert!(x.braced && x.name == "div" && x.name_span.is_none());
         assert_eq!(shape(&x.children), ["button", "p"]);
         assert!(el(&x.children[1]).braced);
+    }
+
+    #[test]
+    fn close_spans() {
+        let src = "ul { li x }\np: |{ y }\np a #{b { c }} #{i d} #{}\nscript\nz\n/script\nhr";
+        let nodes = ok(src);
+        let close = |e: &Element| e.close_span.map(|s| s.slice(src));
+        let ul = el(&nodes[0]);
+        assert_eq!(close(ul), Some("}"));
+        assert_eq!(ul.close_span.unwrap().end, ul.span.end);
+        assert_eq!(close(el(&ul.children[0])), None);
+        // The `}` of a `|{ }` child closes the text, not the element.
+        assert_eq!(close(el(&nodes[1])), None);
+        let p = el(&nodes[2]);
+        assert_eq!(shape(&p.children), ["\"a \"", "b", "\" \"", "i", "\" \""]);
+        // Its own `}` closes `b`; the `}` of `#{ }` closes `i`, after its span.
+        let b = el(&p.children[1]);
+        assert_eq!(
+            b.close_span.unwrap().start,
+            src.find("c }").unwrap() as u32 + 2
+        );
+        let i = el(&p.children[3]);
+        assert_eq!(close(i), Some("}"));
+        assert_eq!(i.close_span.unwrap().start, i.span.end);
+        assert_eq!(close(el(&nodes[3])), Some("/script"));
+        assert_eq!(close(el(&nodes[4])), None);
     }
 
     #[test]

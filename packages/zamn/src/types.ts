@@ -1,4 +1,4 @@
-// The shapes returned by `lex`, `parse` and `compile`. They mirror the Rust
+// The shapes returned by `lex`, `parse`, `compile` and `compileForTooling`. They mirror the Rust
 // types (crates/zamn_lexer, crates/zamn_parser), with byte spans turned into
 // `range` and `loc` by crates/zamn_wasm.
 
@@ -71,6 +71,11 @@ export interface Element extends Located {
   braced: boolean;
   /** `script` or `style` with raw content ended by `/script` or `/style`. */
   raw: boolean;
+  /**
+   * What closes the element: the `}` of its `{ }`, the `/script` or `/style`
+   * line, or else the `}` of the `#{ }` it is written in (after `range`).
+   */
+  closeSpan: Located | null;
 }
 /** Text with escapes resolved; `compile` escapes it for HTML. */
 export interface Text extends Located {
@@ -135,9 +140,26 @@ export interface CompileResult {
   warnings: Diagnostic[];
 }
 
+/**
+ * `[generated, source, length]`, in UTF-16 code units: the `length` units at
+ * `generated` in the HTML are the `length` units at `source` in the template.
+ * A segment of length 0 pins a single point.
+ */
+export type Segment = [generated: number, source: number, length: number];
+
+export interface ToolingResult {
+  /** HTML for language tooling, not for a browser. */
+  html: string;
+  /** Ordered by `generated`. */
+  segments: Segment[];
+  /** Errors and warnings, as `compile` reports them. */
+  diagnostics: Diagnostic[];
+}
+
 /** The functions exported by the WASM module: JSON in, JSON out. */
 export interface WasmModule {
   lex(source: string): string;
   parse(source: string): string;
   compile(source: string, options: string): string;
+  compileForTooling(source: string): string;
 }

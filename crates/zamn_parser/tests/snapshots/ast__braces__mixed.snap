@@ -50,6 +50,7 @@ expression: json
               ],
               "braced": false,
               "raw": false,
+              "closeSpan": null,
               "span": {
                 "start": 33,
                 "end": 45
@@ -85,6 +86,7 @@ expression: json
               "children": [],
               "braced": false,
               "raw": false,
+              "closeSpan": null,
               "span": {
                 "start": 50,
                 "end": 71
@@ -93,6 +95,10 @@ expression: json
           ],
           "braced": true,
           "raw": false,
+          "closeSpan": {
+            "start": 74,
+            "end": 75
+          },
           "span": {
             "start": 22,
             "end": 75
@@ -221,6 +227,7 @@ expression: json
                           ],
                           "braced": false,
                           "raw": false,
+                          "closeSpan": null,
                           "span": {
                             "start": 174,
                             "end": 190
@@ -229,6 +236,7 @@ expression: json
                       ],
                       "braced": false,
                       "raw": false,
+                      "closeSpan": null,
                       "span": {
                         "start": 170,
                         "end": 190
@@ -282,6 +290,7 @@ expression: json
                           ],
                           "braced": false,
                           "raw": false,
+                          "closeSpan": null,
                           "span": {
                             "start": 214,
                             "end": 236
@@ -290,6 +299,10 @@ expression: json
                       ],
                       "braced": true,
                       "raw": false,
+                      "closeSpan": {
+                        "start": 245,
+                        "end": 246
+                      },
                       "span": {
                         "start": 199,
                         "end": 246
@@ -298,6 +311,10 @@ expression: json
                   ],
                   "braced": true,
                   "raw": false,
+                  "closeSpan": {
+                    "start": 253,
+                    "end": 254
+                  },
                   "span": {
                     "start": 157,
                     "end": 254
@@ -306,6 +323,10 @@ expression: json
               ],
               "braced": true,
               "raw": false,
+              "closeSpan": {
+                "start": 259,
+                "end": 260
+              },
               "span": {
                 "start": 141,
                 "end": 260
@@ -340,6 +361,7 @@ expression: json
                   ],
                   "braced": false,
                   "raw": false,
+                  "closeSpan": null,
                   "span": {
                     "start": 278,
                     "end": 337
@@ -365,6 +387,10 @@ expression: json
                   ],
                   "braced": true,
                   "raw": false,
+                  "closeSpan": {
+                    "start": 415,
+                    "end": 416
+                  },
                   "span": {
                     "start": 344,
                     "end": 416
@@ -381,6 +407,10 @@ expression: json
                   "children": [],
                   "braced": true,
                   "raw": false,
+                  "closeSpan": {
+                    "start": 432,
+                    "end": 433
+                  },
                   "span": {
                     "start": 423,
                     "end": 433
@@ -397,6 +427,10 @@ expression: json
                   "children": [],
                   "braced": true,
                   "raw": false,
+                  "closeSpan": {
+                    "start": 448,
+                    "end": 449
+                  },
                   "span": {
                     "start": 440,
                     "end": 449
@@ -405,6 +439,10 @@ expression: json
               ],
               "braced": true,
               "raw": false,
+              "closeSpan": {
+                "start": 454,
+                "end": 455
+              },
               "span": {
                 "start": 265,
                 "end": 455
@@ -430,6 +468,7 @@ expression: json
               ],
               "braced": false,
               "raw": false,
+              "closeSpan": null,
               "span": {
                 "start": 460,
                 "end": 467
@@ -438,6 +477,10 @@ expression: json
           ],
           "braced": true,
           "raw": false,
+          "closeSpan": {
+            "start": 470,
+            "end": 471
+          },
           "span": {
             "start": 78,
             "end": 471
@@ -446,6 +489,10 @@ expression: json
       ],
       "braced": true,
       "raw": false,
+      "closeSpan": {
+        "start": 472,
+        "end": 473
+      },
       "span": {
         "start": 13,
         "end": 473

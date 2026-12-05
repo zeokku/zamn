@@ -4,10 +4,10 @@
 bun add zamn
 ```
 
-The package is the Rust compiler built to WebAssembly. It has three functions, all synchronous:
+The package is the Rust compiler built to WebAssembly. It has four functions, all synchronous:
 
 ```ts
-import { compile, lex, parse, ZamnError } from "zamn";
+import { compile, compileForTooling, lex, parse, ZamnError } from "zamn";
 ```
 
 | | Returns | Throws |
@@ -15,6 +15,7 @@ import { compile, lex, parse, ZamnError } from "zamn";
 | [`compile(source, options?)`](#compile) | `{ code, map, warnings }` | a [`ZamnError`](#zamnerror) if the template has errors |
 | [`parse(source)`](#parse) | `{ ast, diagnostics }` | never |
 | [`lex(source)`](#lex) | `{ tokens, diagnostics }` | never |
+| [`compileForTooling(source)`](#compilefortooling) | `{ html, segments, diagnostics }` | never |
 
 Positions everywhere are the way JavaScript tooling (ESLint, Babel) expects them: `range` is a pair of UTF-16 offsets into the source, so `source.slice(...range)` is the text, and `loc` has a 1-based `line`, a 0-based `column` in UTF-16 code units and the `offset` of that point, as in Vue's compiler. Every token, node, attribute, nested `*Span` and diagnostic has both.
 
@@ -162,6 +163,8 @@ interface Element {
   braced: boolean;
   /** `script` or `style` with raw content, ended by `/script` or `/style`. */
   raw: boolean;
+  /** The `}` of its `{ }`, its `/script` or `/style` line, or the `}` of the `#{ }` it is in. */
+  closeSpan: Located | null;
   range: [number, number];
   loc: Loc;
 }
@@ -276,6 +279,26 @@ The token types are:
 | `Newline`, `Eos` | the break between two statements, and the end of the source |
 
 Syntax highlighters and formatters use them; most code wants `parse`.
+
+## compileForTooling
+
+```ts
+function compileForTooling(source: string): {
+  html: string;
+  /** [generated, source, length], in UTF-16 code units. */
+  segments: [number, number, number][];
+  diagnostics: Diagnostic[];
+};
+```
+
+HTML for language tooling that reads templates as HTML, such as [Vue's](../ecosystem/typescript): not for a browser. Unlike `compile`, it never throws, so a template with errors still gets HTML for what could be read. Expressions and attribute values are written as they are, and each `.class` is a `class` attribute of its own.
+
+Each segment says that `length` units at `generated` in the HTML come from `length` units at `source` in the template; a length of 0 pins a point. The diagnostics are those `compile` reports.
+
+```ts
+compileForTooling('p(:x="a && b") Hi').html;
+// <p :x="a && b">Hi</p>
+```
 
 ## In the browser
 
