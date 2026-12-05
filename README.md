@@ -115,6 +115,7 @@ Class shorthands take Tailwind-style names: `md:flex`, `w-1/2`, `px-2.5`, `[&>*]
 | `packages/vue-eslint-parser-template-tokenizer-zamn` | [vue-eslint-parser-template-tokenizer-zamn](https://www.npmjs.com/package/vue-eslint-parser-template-tokenizer-zamn) | ESLint: lets vue-eslint-parser read `<template lang="zamn">` |
 | `packages/eslint-plugin-vue-zamn` | [eslint-plugin-vue-zamn](https://www.npmjs.com/package/eslint-plugin-vue-zamn) | ESLint plugin: a config that sets up the tokenizer and eslint-plugin-vue for zamn, and rules of its own |
 | `packages/vscode-zamn` | [zamn-vscode](https://marketplace.visualstudio.com/items?itemName=zeokku.zamn-vscode) | VS Code extension: syntax highlighting and folding for `.zamn` files and `<template lang="zamn">` |
+| `packages/convert` | [@zamn/convert](https://www.npmjs.com/package/@zamn/convert) | pug, HTML and Vue templates to zamn, and the `zamn-convert` CLI; its tests hold pug's own test cases |
 | `example` | | Vue's starter app in zamn, with Vite, vue-tsc, ESLint and Prettier set up |
 | `docs` | | the documentation site (VitePress), with the playground, the blog and the token measurements |
 | `agents` | | rules to paste into an agent's context so it writes valid zamn |
@@ -122,7 +123,7 @@ Class shorthands take Tailwind-style names: `md:flex`, `w-1/2`, `px-2.5`, `[&>*]
 | `benchmark` | | `bun run bench`: the Vue language plugin against pug's, with the results |
 | `scripts` | | `release.ts`: what a release publishes, and the check that every package shares one major.minor |
 | `assets` | | the logo, and `logo.ts`, which writes its sizes (gitignored) for the docs and the VS Code extension |
-| `tests/fixtures` | | shared fixtures; `pug/` holds pug's own test cases, kept for the coming pug converter |
+| `tests/fixtures` | | shared fixtures |
 
 The lexer and parser never fail: they report every problem as a diagnostic (code, severity, message, hint, span) and carry on. Errors stop compilation; warnings don't.
 

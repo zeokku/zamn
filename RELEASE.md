@@ -2,7 +2,7 @@
 
 ## Versions
 
-Every published package (five on npm, four crates, the VS Code extension) has the same major.minor; the patch is each package's own.
+Every published package (six on npm, four crates, the VS Code extension) has the same major.minor; the patch is each package's own.
 
 - **A fix** to one package bumps its patch only: `prettier-plugin-zamn` 1.0.0 → 1.0.1, and nothing else changes.
 - **A minor** (1.1.0) or **major** (2.0.0) moves every package to `x.y.0` at once, whether it changed or not.
@@ -71,6 +71,15 @@ Trust can only be set on a package that exists. `zamn` does (0.0.0, from 2023); 
    The first one asks for 2FA; tick "skip two-factor authentication for the next 5 minutes" and the rest go through.
 5. Delete the `NPM_TOKEN` secret and revoke the token.
 6. On each package: Settings → Publishing access → "Require two-factor authentication and disallow tokens". Trusted publishing still works.
+
+### A new npm package
+
+A package npm doesn't have yet, such as `@zamn/convert`, goes out once with a token, as above:
+
+1. For a scoped package, its scope must exist: npmjs.com → Add Organization → `zamn`, owned by `zeokku`. The workflow already stages with `--access public`, which a new scoped package needs.
+2. Add the `NPM_TOKEN` secret (step 2 above), release, and approve the staged version.
+3. Trust it: `npm trust github @zamn/convert --file npm-publish.yml --repo zeokku/zamn --allow-stage-publish`.
+4. Delete the secret, revoke the token, and set "Require two-factor authentication and disallow tokens" on the package.
 
 ### crates.io
 
