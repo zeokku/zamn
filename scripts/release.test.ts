@@ -76,6 +76,7 @@ test("the repository keeps the rules", async () => {
   const w = await readWorkspace();
   expect(problems(w)).toEqual([]);
   expect(w.packages.map((p) => `${p.registry} ${p.name}`)).toEqual([
+    "npm @zamn/convert",
     "npm eslint-plugin-vue-zamn",
     "npm prettier-plugin-zamn",
     "npm vue-eslint-parser-template-tokenizer-zamn",

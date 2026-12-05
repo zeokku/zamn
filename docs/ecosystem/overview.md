@@ -11,6 +11,7 @@ separate package, so add only what you use.
 | `vue-eslint-parser-template-tokenizer-zamn` | the part of the above that reads templates; set up for you by `eslint-plugin-vue-zamn` | [ESLint](./eslint#by-hand) |
 | `prettier-plugin-zamn` | formats `.zamn` files and `<template lang="zamn">` | [Prettier](./prettier) |
 | zamn for VS Code | syntax highlighting and folding in `.zamn` files and Vue components | [VS Code](./vscode) |
+| `@zamn/convert` | converts pug, HTML and Vue templates to zamn | [Convert](./convert) |
 
 ## Set up a Vue project
 

@@ -101,6 +101,7 @@ const ecosystem: DefaultTheme.SidebarItem[] = [
       { text: "ESLint", link: "/ecosystem/eslint" },
       { text: "Prettier", link: "/ecosystem/prettier" },
       { text: "VS Code", link: "/ecosystem/vscode" },
+      { text: "Convert", link: "/ecosystem/convert" },
     ],
   },
 ];

@@ -1,0 +1,44 @@
+{
+  "name": "@zamn/convert",
+  "version": "1.1.0",
+  "description": "Converts pug, HTML and Vue templates to zamn.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zeokku/zamn.git",
+    "directory": "packages/convert"
+  },
+  "homepage": "https://zeokku.github.io/zamn/ecosystem/convert",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "zamn-convert": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "browser": "./dist/browser.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "keywords": ["zamn", "pug", "html", "vue", "converter"],
+  "scripts": {
+    "build": "tsc -p . && bun build.ts",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@vue/compiler-dom": "^3.5.47",
+    "entities": "^9.0.0",
+    "htmlparser2": "^12.0.0",
+    "pug-lexer": "^5.0.1",
+    "pug-parser": "^6.0.0"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.2",
+    "prettier-plugin-zamn": "workspace:~",
+    "typescript": "^7.0.2",
+    "zamn": "workspace:~"
+  }
+}

@@ -59,6 +59,8 @@ async function load(): Promise<Monaco> {
       import("shiki/langs/javascript.mjs"),
       import("shiki/langs/css.mjs"),
       import("shiki/langs/html.mjs"),
+      // For the playground's pug input.
+      import("shiki/langs/pug.mjs"),
       { ...zamnGrammar.default, name: "zamn", embeddedLangs: ["typescript", "javascript", "css"] } as never,
     ],
     themes: [glass(light.default, themes.light), glass(dark.default, themes.dark)],
@@ -67,6 +69,7 @@ async function load(): Promise<Monaco> {
   // shikiToMonaco only tokenizes languages Monaco already knows.
   monaco.languages.register({ id: "zamn", extensions: [".zamn"] });
   monaco.languages.register({ id: "html", extensions: [".html"] });
+  monaco.languages.register({ id: "pug", extensions: [".pug"] });
   monaco.languages.setLanguageConfiguration("zamn", languageConfiguration.default as never);
   shikiToMonaco(highlighter, monaco as never);
   return monaco;
