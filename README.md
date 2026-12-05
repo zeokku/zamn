@@ -102,27 +102,27 @@ Class shorthands take Tailwind-style names: `md:flex`, `w-1/2`, `px-2.5`, `[&>*]
 
 ## Layout
 
-| Path | What |
-|---|---|
-| `crates/zamn_lexer` | source to tokens, spans, diagnostics |
-| `crates/zamn_parser` | tokens to AST |
-| `crates/zamn_codegen` | AST to HTML and source map v3 |
-| `crates/zamn` | `compile()`, the `zamn` CLI |
-| `crates/zamn_wasm` | WebAssembly bindings |
-| `packages/zamn` | npm package: sync `lex`, `parse`, `compile`, `validate`, `compileForTooling` |
-| `packages/prettier-plugin-zamn` | Prettier plugin: formats `.zamn` files |
-| `packages/vue-language-plugin-zamn` | Vue language tools (Volar) plugin: type checking and editor support for `<template lang="zamn">` |
-| `packages/vue-eslint-parser-template-tokenizer-zamn` | ESLint: lets vue-eslint-parser read `<template lang="zamn">` |
-| `packages/eslint-plugin-vue-zamn` | ESLint plugin: a config that sets up the tokenizer and eslint-plugin-vue for zamn, and rules of its own |
-| `packages/vscode-zamn` | VS Code extension: syntax highlighting and folding for `.zamn` files and `<template lang="zamn">` |
-| `example` | Vue's starter app in zamn, with Vite, vue-tsc, ESLint and Prettier set up |
-| `docs` | the documentation site (VitePress), with the playground, the blog and the token measurements |
-| `agents` | rules to paste into an agent's context so it writes valid zamn |
-| `skills` | a Claude Code skill for writing zamn |
-| `benchmark` | `bun run bench`: the Vue language plugin against pug's, with the results |
-| `scripts` | `release.ts`: what a release publishes, and the check that every package shares one major.minor |
-| `assets` | the logo, and `logo.ts`, which writes its sizes (gitignored) for the docs and the VS Code extension |
-| `tests/fixtures` | shared fixtures; `pug/` holds pug's own test cases, kept for the coming pug converter |
+| Path | Package | What |
+|---|---|---|
+| `crates/zamn_lexer` | [zamn_lexer](https://crates.io/crates/zamn_lexer) | source to tokens, spans, diagnostics |
+| `crates/zamn_parser` | [zamn_parser](https://crates.io/crates/zamn_parser) | tokens to AST |
+| `crates/zamn_codegen` | [zamn_codegen](https://crates.io/crates/zamn_codegen) | AST to HTML and source map v3 |
+| `crates/zamn` | [zamn](https://crates.io/crates/zamn) | `compile()`, the `zamn` CLI |
+| `crates/zamn_wasm` | | WebAssembly bindings |
+| `packages/zamn` | [zamn](https://www.npmjs.com/package/zamn) | npm package: sync `lex`, `parse`, `compile`, `validate`, `compileForTooling` |
+| `packages/prettier-plugin-zamn` | [prettier-plugin-zamn](https://www.npmjs.com/package/prettier-plugin-zamn) | Prettier plugin: formats `.zamn` files |
+| `packages/vue-language-plugin-zamn` | [vue-language-plugin-zamn](https://www.npmjs.com/package/vue-language-plugin-zamn) | Vue language tools (Volar) plugin: type checking and editor support for `<template lang="zamn">` |
+| `packages/vue-eslint-parser-template-tokenizer-zamn` | [vue-eslint-parser-template-tokenizer-zamn](https://www.npmjs.com/package/vue-eslint-parser-template-tokenizer-zamn) | ESLint: lets vue-eslint-parser read `<template lang="zamn">` |
+| `packages/eslint-plugin-vue-zamn` | [eslint-plugin-vue-zamn](https://www.npmjs.com/package/eslint-plugin-vue-zamn) | ESLint plugin: a config that sets up the tokenizer and eslint-plugin-vue for zamn, and rules of its own |
+| `packages/vscode-zamn` | [zamn-vscode](https://marketplace.visualstudio.com/items?itemName=zeokku.zamn-vscode) | VS Code extension: syntax highlighting and folding for `.zamn` files and `<template lang="zamn">` |
+| `example` | | Vue's starter app in zamn, with Vite, vue-tsc, ESLint and Prettier set up |
+| `docs` | | the documentation site (VitePress), with the playground, the blog and the token measurements |
+| `agents` | | rules to paste into an agent's context so it writes valid zamn |
+| `skills` | | a Claude Code skill for writing zamn |
+| `benchmark` | | `bun run bench`: the Vue language plugin against pug's, with the results |
+| `scripts` | | `release.ts`: what a release publishes, and the check that every package shares one major.minor |
+| `assets` | | the logo, and `logo.ts`, which writes its sizes (gitignored) for the docs and the VS Code extension |
+| `tests/fixtures` | | shared fixtures; `pug/` holds pug's own test cases, kept for the coming pug converter |
 
 The lexer and parser never fail: they report every problem as a diagnostic (code, severity, message, hint, span) and carry on. Errors stop compilation; warnings don't.
 
