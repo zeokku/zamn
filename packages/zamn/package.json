@@ -1,6 +1,6 @@
 {
   "name": "zamn",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A static way to write HTML with { } blocks. Lexer, parser and compiler with source maps.",
   "license": "MIT",
   "repository": {

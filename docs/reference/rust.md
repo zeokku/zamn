@@ -11,7 +11,7 @@ zamn is written in Rust. The npm package, the CLI and every editor integration u
 
 ```toml
 [dependencies]
-zamn = "0.1"
+zamn = "1.1"
 ```
 
 ## Compile

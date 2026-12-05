@@ -1,0 +1,3 @@
+[test]
+# /pug/ is a local clone of pug (gitignored), not part of the repository.
+pathIgnorePatterns = ["pug/**"]

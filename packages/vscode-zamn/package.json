@@ -1,7 +1,7 @@
 {
   "name": "zamn-vscode",
   "displayName": "zamn",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Syntax highlighting for zamn templates, in .zamn files and in Vue single-file components.",
   "license": "MIT",
   "repository": {

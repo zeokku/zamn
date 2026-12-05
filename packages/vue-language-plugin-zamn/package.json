@@ -1,6 +1,6 @@
 {
   "name": "vue-language-plugin-zamn",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Vue language tools (Volar) plugin for zamn templates in single-file components.",
   "license": "MIT",
   "repository": {
