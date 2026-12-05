@@ -8,7 +8,7 @@ Converts pug, HTML and Vue templates to [zamn](../../README.md) that compiles to
 bunx @zamn/convert page.pug index.html src/components/*.vue
 ```
 
-A `.pug` or `.html` file becomes a `.zamn` file next to it, unless one exists (`--force` overwrites it). A `.vue` file's root `<template>`, in HTML or `lang="pug"`, is rewritten in place as `lang="zamn"`. `--stdout` prints instead of writing, and `--from pug|html|vue` reads stdin.
+A `.pug` or `.html` file becomes a `.zamn` file next to it, unless one exists (`--force` overwrites it). A `.vue` file's root `<template>`, in HTML or `lang="pug"`, is rewritten in place as `lang="zamn"`, only in a git working tree with no uncommitted changes (`--force` skips the check). `--stdout` prints instead of writing, and `--from pug|html|vue` reads stdin.
 
 ```ts
 import { convert } from "@zamn/convert";

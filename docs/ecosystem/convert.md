@@ -6,15 +6,15 @@
 bunx @zamn/convert page.pug index.html src/components/*.vue
 ```
 
-A `.pug` or `.html` file becomes a `.zamn` file next to it. A `.vue` file is rewritten in place: its root `<template>`, in HTML or `lang="pug"`, becomes `<template lang="zamn">`, and its scripts and styles stay as they are.
+A `.pug` or `.html` file becomes a `.zamn` file next to it. A `.vue` file is rewritten in place: its root `<template>`, in HTML or `lang="pug"`, becomes `<template lang="zamn">`, and its scripts and styles stay as they are. So that git can undo it, this happens only in a git working tree with no uncommitted changes; otherwise nothing is written.
 
 | Flag | |
 |---|---|
 | `--from pug`, `html`, `vue` | the input language, for a file with another extension or for stdin: `bunx @zamn/convert --from html < page.html` |
 | `--stdout` | print the result instead of writing files |
-| `--force` | overwrite an existing `.zamn` file, which is kept otherwise |
+| `--force` | overwrite an existing `.zamn` file, which is kept otherwise, and rewrite `.vue` files without the git check |
 
-Diagnostics go to stderr as `file:line:column: severity CODE: message`. The command fails on errors, such as a file pug can't parse, and on a `.zamn` file it didn't overwrite, but not on TODOs.
+Diagnostics go to stderr as `file:line:column: severity CODE: message`. The command fails on errors, such as a file pug can't parse, on a `.zamn` file it didn't overwrite, and on the git check, but not on TODOs.
 
 ## API
 

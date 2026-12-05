@@ -40,10 +40,50 @@ test("an existing .zamn file is kept unless --force", async () => {
   expect(await read("a.zamn")).toBe("p new\n");
 });
 
+const VUE = "<template>\n  <p>x</p>\n</template>\n";
+const VUE_ZAMN = '<template lang="zamn">\np x\n</template>\n';
+
+/** Commits everything in the temporary directory to a new git repository. */
+const commit = () =>
+  Bun.$`git init -q && git add -A && git -c user.name=t -c user.email=t@t commit -qm init`.cwd(dir).quiet();
+
 test("a .vue file is rewritten in place", async () => {
   await write("C.vue", "<script setup>\nconst a = 1\n</script>\n<template>\n  <p>{{ a }}</p>\n</template>\n");
+  await commit();
   expect((await run(["C.vue"])).exitCode).toBe(0);
   expect(await read("C.vue")).toBe('<script setup>\nconst a = 1\n</script>\n<template lang="zamn">\np {{ a }}\n</template>\n');
+});
+
+test("no file is written while the git working tree has changes, unless --force", async () => {
+  await write("C.vue", VUE);
+  await commit();
+  await write("other.txt", "x\n");
+  await write("a.pug", "p x\n");
+  const refused = await run(["a.pug", "C.vue"]);
+  expect(refused.exitCode).toBe(1);
+  expect(refused.stderr.toString()).toContain("uncommitted changes");
+  expect(refused.stderr.toString()).toContain("?? a.pug");
+  expect(await read("C.vue")).toBe(VUE);
+  expect(await Bun.file(join(dir, "a.zamn")).exists()).toBe(false);
+  expect((await run(["--force", "C.vue"])).exitCode).toBe(0);
+  expect(await read("C.vue")).toBe(VUE_ZAMN);
+});
+
+test("a .vue file outside a git repository is rewritten only with --force", async () => {
+  await write("C.vue", VUE);
+  const refused = await run(["C.vue"]);
+  expect(refused.exitCode).toBe(1);
+  expect(refused.stderr.toString()).toContain("C.vue: not in a git repository");
+  expect(await read("C.vue")).toBe(VUE);
+  expect((await run(["--force", "C.vue"])).exitCode).toBe(0);
+  expect(await read("C.vue")).toBe(VUE_ZAMN);
+});
+
+test("pug, HTML and --stdout need no git repository", async () => {
+  await write("a.pug", "p x\n");
+  await write("C.vue", VUE);
+  expect((await run(["a.pug"])).exitCode).toBe(0);
+  expect((await run(["--stdout", "C.vue"])).stdout.toString()).toBe(VUE_ZAMN);
 });
 
 test("--stdout prints instead of writing", async () => {
